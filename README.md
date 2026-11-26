@@ -1,1 +1,1 @@
-# magsimopt_sensitivityvsgp
+# magsimopt

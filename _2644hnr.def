@@ -1,0 +1,10 @@
+SLAVE:
+INPUT: _2644hnr.inm
+MODNAME: apmain
+RUNID: _2644hnr
+NEW_RUNID: _2644hnr
+OLD_RUNID: _2644hnr
+PDF: _2644hnr.appdf
+USERNAME: Mighty
+XMOD: C:\Program Files\AspenTech\Aspen Plus V11.0\Engine\xeq\apmain
+SPONLY:

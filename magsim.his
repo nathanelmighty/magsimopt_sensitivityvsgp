@@ -1,0 +1,2017 @@
+
+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +
+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +
+ + +                                                                         + +
+ + +                      ASPEN PLUS CALCULATION HISTORY                     + +
+ + +                                                                         + +
+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +
+ + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + +
+
+ ASPEN PLUS IS A TRADEMARK OF           HOTLINE:
+ ASPEN TECHNOLOGY, INC.                 U.S.A. 888/996-7100
+ 781/221-6400                           EUROPE (44) 1189-226555
+
+ PLATFORM: WIN-X64                                       NOVEMBER 23, 2026   
+ VERSION: 37.0   Build 395                               MONDAY      
+ INSTALLATION:                                           9:03:47 P.M.        
+
+ THIS COPY OF ASPEN PLUS LICENSED TO                                 
+
+
+      ASPEN PLUS (R) IS A PROPRIETARY PRODUCT OF ASPEN TECHNOLOGY, INC.
+      (ASPENTECH), AND MAY BE USED ONLY UNDER AGREEMENT WITH ASPENTECH.
+      RESTRICTED RIGHTS LEGEND:  USE, REPRODUCTION, OR DISCLOSURE BY THE
+      U.S. GOVERNMENT IS SUBJECT TO RESTRICTIONS SET FORTH IN 
+      (i) FAR 52.227-14, Alt. III, (ii) FAR 52.227-19, (iii) DFARS 
+      252.227-7013(c)(1)(ii), or (iv) THE ACCOMPANYING LICENSE AGREEMENT,
+      AS APPLICABLE. FOR PURPOSES OF THE FAR, THIS SOFTWARE SHALL BE DEEMED
+      TO BE "UNPUBLISHED" AND LICENSED WITH DISCLOSURE PROHIBITIONS.
+      CONTRACTOR/SUBCONTRACTOR: ASPEN TECHNOLOGY, INC. 20 CROSBY DRIVE,
+      BEDFORD, MA 01730.
+ *** INPUT SUMMARY ***
+
+ >>CURRENT RUN
+
+   ORIGINAL RUN                           NOVEMBER 23, 2026   
+   9:03:47 P.M.                           MONDAY      
+   INPUT FILE: _4826zgi.inm
+   RUN ID : _4826zgi
+          1    ;
+          2    ;Input file created by Aspen Plus Rel. 37.0 at 21:03:47 Mon Nov 23, 2026
+          3    ;Directory C:\Users\Mighty\Dropbox\PC\Downloads  Runid MAGSIM
+          4    ;
+          5
+          6
+          7    DYNAMICS
+          8        DYNAMICS RESULTS=ON
+          9
+         10    IN-UNITS MET PRESSURE=bar TEMPERATURE=C DELTA-T=C PDROP=bar  &
+         11            INVERSE-PRES='1/bar' SHORT-LENGTH=mm
+         12
+         13    DEF-STREAMS MIXCISLD ALL
+         14
+         15    MODEL-OPTION
+         16
+         17    DATABANKS 'APV110 PURE37' / 'APV110 AQUEOUS' / 'APV110 SOLIDS' &
+         18             / 'APV110 INORGANIC' / 'APESV110 AP-EOS' /  &
+         19            'NISTV110 NIST-TRC' / NOASPENPCD
+         20
+         21    PROP-SOURCES 'APV110 PURE37' / 'APV110 AQUEOUS' /  &
+         22            'APV110 SOLIDS' / 'APV110 INORGANIC' / 'APESV110 AP-EOS' &
+         23             / 'NISTV110 NIST-TRC'
+         24
+         25    COMPONENTS
+         26        NDPO4 /
+         27        CEPO4 /
+         28        LAPO4 /
+         29        THO2 THO2 /
+         30        NAOH NAOH /
+         31        NA3PO4 NA3PO4 /
+         32        "ND(OH)3" /
+         33        "CE(OH)3" /
+         34        "TH(OH)4" /
+         35        ND2O3 ND2O3 /
+         36        CEO2 CEO2 /
+         37        NDCL3 NDCL3 /
+         38        ND ND /
+         39        CE2FE14B /
+         40        ND2FE14B /
+         41        AL AL /
+         42        CU CU /
+         43        "AL(OH)3" "AL(OH)3" /
+         44        "CU(OH)2" "CU(OH)2" /
+         45        CA C /
+         46        FE FE /
+         47        B B /
+         48        CAO CAO /
+         49        CACL2 CACL2 /
+         50        HCL HCL /
+         51        CL2 CL2 /
+         52        C C /
+         53        CO2 CO2 /
+         54        CF4 CF4 /
+         55        C2F6 C2F6 /
+         56        AR AR /
+         57        H2 H2 /
+         58        H2O H2O /
+         59        "LA(OH)3" /
+         60        O2 O2 /
+         61        NDF3 NDF3 /
+         62        CE2O3 CE2O3 /
+         63        CAF2 CAF2
+         64
+         65    CISOLID-COMPS NDPO4 CEPO4 LAPO4 THO2 NA3PO4 "ND(OH)3"  &
+         66            "CE(OH)3" "TH(OH)4" ND2O3 CEO2 NDCL3 ND CE2FE14B  &
+         67            ND2FE14B AL CU "AL(OH)3" "CU(OH)2" CA FE B CAO CACL2  &
+         68            C "LA(OH)3" NDF3 CE2O3 CAF2
+         69
+         70    SOLVE
+         71        RUN-MODE MODE=SIM
+         72
+         73    FLOWSHEET
+         74        BLOCK DIGEST-1 IN=MONAZ-IN NAOH-SOL OUT=DIG-SLR
+         75        BLOCK NEUT-TH IN=DIG-SLR HCL-NEUT OUT=NEUT-SLR
+         76        BLOCK WASH-1 IN=NEUT-SLR OUT=TH-TSP-W RE-CAKE
+         77        BLOCK SX-SPLIT IN=RE-CAKE OUT=CE-LA-BP NDCE-OH
+         78        BLOCK CALC-1 IN=NDCE-OH OUT=CALC-STR
+         79        BLOCK CALC-SEP IN=CALC-STR OUT=CALC-VAP PRIM-OX
+         80        BLOCK SLUD-PR IN=SCRAP-IN NAOH-SCR OUT=SCR-SLR
+         81        BLOCK SLUD-SP IN=SCR-SLR OUT=SCRAP-OX S5
+         82        BLOCK OX-BLEND IN=SCRAP-OX PRIM-OX OUT=HYB-OX
+         83        BLOCK B4 IN=HYB-OX OUT=TO-MSEFL TO-MSECL TO-RD
+         84        BLOCK MSE-FL IN=TO-MSEFL OUT=S1
+         85        BLOCK MSE-CL IN=TO-MSECL OUT=S2
+         86        BLOCK FLSEP IN=S1 OUT=GHG-FL ND-MSEFL
+         87        BLOCK CL-SEP IN=S2 OUT=CL2-REC ND-MSECL
+         88        BLOCK B3 IN=TO-RD FEFEED BFEED OUT=MIXEDRAW
+         89        BLOCK HEAT-101 IN=MIXEDRAW OUT=HOTFEED
+         90        BLOCK B1 IN=HOTFEED OUT=S3
+         91
+         92    PROPERTIES SOLIDS
+         93
+         94    ESTIMATE ALL
+         95
+         96    PROP-DATA PCES-1
+         97        IN-UNITS MET PRESSURE=bar TEMPERATURE=C DELTA-T=C PDROP=bar  &
+         98            INVERSE-PRES='1/bar' SHORT-LENGTH=mm
+         99        PROP-LIST TC / DHVLB / VLSTD
+        100        PVAL NDPO4 4353.917900 / 1.46499522E+5 / 0.0
+        101        PVAL CEPO4 4354.577100 / 1.47926803E+5 / 0.0
+        102        PVAL LAPO4 4354.770700 / 1.48356066E+5 / 0.0
+        103        PVAL "ND(OH)3" 4360.949900 / 1.65016671E+5 / 0.0
+        104        PVAL "CE(OH)3" 4361.609100 / 1.67212416E+5 / 0.0
+        105        PVAL "TH(OH)4" 4344.180300 / 1.30211370E+5 / 0.0
+        106        PVAL ND 4459.141600 / 2.08624036E+5 / 0.0
+        107        PVAL CE2FE14B 4220.530700 / 89231.21644 / 0.0
+        108        PVAL ND2FE14B 4219.191500 / 89137.47803 / 0.0
+        109        PVAL "LA(OH)3" 4361.802700 / 1.67876221E+5 / 0.0
+        110        PVAL CEO2 4364.652300 / 1.78777790E+5 / 0.0
+        111        PVAL NDF3 3372.993870 / 1.08177558E+5 / 0.0
+        112        PROP-LIST VLSTD
+        113        PVAL NAOH 20.85950000
+        114        PVAL CA 5.184090000
+        115        PVAL C 5.184090000
+        116        PROP-LIST VLSTD / RKTZRA
+        117        PVAL CU 298.9063450 / .2918596200
+        118        PVAL "AL(OH)3" 298.9063450 / .2918596200
+        119        PVAL B 298.9063450 / .2918596200
+        120        PVAL CAO 866.9275910 / .2917660970
+        121        PVAL CACL2 46.16590000 / .2917665460
+        122
+        123    PROP-DATA USRDEF
+        124        IN-UNITS MET PRESSURE=bar TEMPERATURE=C DELTA-T=C  &
+        125            MOLE-ENTHALP='J/kmol' PDROP=bar INVERSE-PRES='1/bar'  &
+        126            SHORT-LENGTH=mm
+        127        PROP-LIST MW / TB / DHSFRM / DGSFRM
+        128        PVAL NDPO4 239.21 / 3000 / -1.968e9 / -1.845e9
+        129        PVAL CEPO4 235.09 / 3000 / -1.970e9 / -1.848e9
+        130        PVAL LAPO4 233.88 / 3000 / -1.972e9 / -1.850e9
+        131        PVAL "ND(OH)3" 195.26 / 3000 / -1.415e9 / -2.243750E+16
+        132        PVAL "CE(OH)3" 191.14 / 3000 / -1.420e9 / -1.285e9
+        133        PVAL "TH(OH)4" 300.07 / 3000 / -1.750e9 / -2.769628E+16
+        134        PVAL CE2FE14B 1072.88 / 3000 / -1.190e8 / -1.120e8
+        135        PVAL ND2FE14B 1081.25 / 3000 / -1.254e8 / -1.182e8
+        136        PVAL "LA(OH)3" 189.93 / 3000 / -1.410e9 / -1.282e9
+        137        PVAL CEO2 172.12 / 3000 / -1.089e9 / -1.025e9
+        138        PROP-LIST MW / DHSFRM / DGSFRM
+        139        PVAL CAO 56.08 / 0.0 / 0.0
+        140
+        141    PROP-DATA CPSPO1-1
+        142        IN-UNITS MET PRESSURE=bar TEMPERATURE=C DELTA-T=C PDROP=bar  &
+        143            INVERSE-PRES='1/bar' SHORT-LENGTH=mm
+        144        PROP-LIST CPSPO1
+        145        PVAL NDPO4 28.18381580 0.0 0.0 0.0 0.0 0.0 25.00000000  &
+        146            25.00000000
+        147        PVAL CEPO4 27.70612401 0.0 0.0 0.0 0.0 0.0 25.00000000  &
+        148            25.00000000
+        149        PVAL LAPO4 27.46727811 0.0 0.0 0.0 0.0 0.0 25.00000000  &
+        150            25.00000000
+        151        PVAL "ND(OH)3" 26.75074042 0.0 0.0 0.0 0.0 0.0  &
+        152            25.00000000 25.00000000
+        153        PVAL "CE(OH)3" 26.75074042 0.0 0.0 0.0 0.0 0.0  &
+        154            25.00000000 25.00000000
+        155        PVAL "TH(OH)4" 32.24419604 0.0 0.0 0.0 0.0 0.0  &
+        156            25.00000000 25.00000000
+        157        PVAL CE2FE14B 105.0921945 0.0 0.0 0.0 0.0 0.0  &
+        158            25.00000000 25.00000000
+        159        PVAL ND2FE14B 103.8979650 0.0 0.0 0.0 0.0 0.0  &
+        160            25.00000000 25.00000000
+        161        PVAL "LA(OH)3" 26.27304863 0.0 0.0 0.0 0.0 0.0  &
+        162            25.00000000 25.00000000
+        163
+        164    PROP-DATA DHVLWT-1
+        165        IN-UNITS MET PRESSURE=bar TEMPERATURE=C DELTA-T=C PDROP=bar  &
+        166            INVERSE-PRES='1/bar' SHORT-LENGTH=mm
+        167        PROP-LIST DHVLWT
+        168        PVAL NDPO4 1.46499522E+5 3000.000000 .3800000000 0.0  &
+        169            1036.110000
+        170        PVAL CEPO4 1.47926803E+5 3000.000000 .3800000000 0.0  &
+        171            1036.110000
+        172        PVAL LAPO4 1.48356066E+5 3000.000000 .3800000000 0.0  &
+        173            1036.110000
+        174        PVAL NAOH 27182.84728 322.8500000 2.100213590 -5.162744530  &
+        175            -34.75000000
+        176        PVAL "ND(OH)3" 1.65016671E+5 3000.000000 .3800000000 0.0  &
+        177            1036.110000
+        178        PVAL "CE(OH)3" 1.67212416E+5 3000.000000 .3800000000 0.0  &
+        179            1036.110000
+        180        PVAL "TH(OH)4" 1.30211370E+5 3000.000000 .3800000000 0.0  &
+        181            1036.110000
+        182        PVAL ND 2.08624036E+5 3063.850000 .3800000000 0.0  &
+        183            1061.650000
+        184        PVAL CE2FE14B 89231.21644 3000.000000 .3800000000 0.0  &
+        185            1036.110000
+        186        PVAL ND2FE14B 89137.47803 3000.000000 .3800000000 0.0  &
+        187            1036.110000
+        188        PVAL B 2787.053860 1126.850000 .1656817890 -3.276977940  &
+        189            286.8500000
+        190        PVAL CAO 5.38817025E+5 3396.850000 .3800000000 0.0  &
+        191            1194.850000
+        192        PVAL "LA(OH)3" 1.67876221E+5 3000.000000 .3800000000 0.0  &
+        193            1036.110000
+        194        PVAL CEO2 1.78777790E+5 3000.000000 .3800000000 0.0  &
+        195            1036.110000
+        196        PVAL NDF3 1.08177558E+5 2300.000000 .3800000000 0.0  &
+        197            756.1100000
+        198
+        199    PROP-DATA KLDIP-1
+        200        IN-UNITS MET PRESSURE=bar TEMPERATURE=C DELTA-T=C PDROP=bar  &
+        201            INVERSE-PRES='1/bar' SHORT-LENGTH=mm
+        202        PROP-LIST KLDIP
+        203        PVAL NDPO4 -1.321665741 1.65722786E-3 -7.2915969E-7  &
+        204            1.4086070E-10 -1.023965E-14 3000.000000 4307.647220
+        205        PVAL CEPO4 -1.331064764 1.66908201E-3 -7.3433636E-7  &
+        206            1.4185097E-10 -1.031095E-14 3000.000000 4308.299830
+        207        PVAL LAPO4 -1.333879332 1.67263122E-3 -7.3588633E-7  &
+        208            1.4214748E-10 -1.033230E-14 3000.000000 4308.491490
+        209        PVAL "ND(OH)3" -1.438219285 1.80416695E-3 -7.9336012E-7  &
+        210            1.5315022E-10 -1.112504E-14 3000.000000 4314.608900
+        211        PVAL "CE(OH)3" -1.451330908 1.82069066E-3 -8.0058357E-7  &
+        212            1.5453396E-10 -1.122481E-14 3000.000000 4315.261510
+        213        PVAL "TH(OH)4" -1.208277740 1.51416120E-3 -6.6673888E-7  &
+        214            1.2893374E-10 -9.381962E-15 3000.000000 4298.007000
+        215        PVAL ND -1.653691366 2.03177808E-3 -8.7444177E-7  &
+        216            1.6519091E-10 -1.174311E-14 3063.850000 4411.818680
+        217        PVAL CE2FE14B -.8745818119 1.08993250E-3 -4.8491148E-7  &
+        218            9.5003495E-11 -7.001353E-15 3000.000000 4175.593890
+        219        PVAL ND2FE14B -.8742928900 1.08952698E-3 -4.8478645E-7  &
+        220            9.4992471E-11 -7.001507E-15 3000.000000 4174.268080
+        221        PVAL CU -5.462294986 .0187941277 -2.1642256E-5  &
+        222            1.08651467E-8 -2.054687E-12 1126.850000 1706.850000
+        223        PVAL B -13.24361087 .0455673147 -5.2472746E-5 2.63430985E-8  &
+        224            -4.981693E-12 1126.850000 1706.850000
+        225        PVAL CAO -.6218197112 7.78300188E-4 -2.8775749E-7  &
+        226            4.5627261E-11 -2.727830E-15 3396.850000 5686.650000
+        227        PVAL CACL2 -.3512926513 8.06724203E-4 -5.2067937E-7  &
+        228            1.4337490E-10 -1.489304E-14 1935.450000 3310.650000
+        229        PVAL "LA(OH)3" -1.455274814 1.82565970E-3 -8.0275579E-7  &
+        230            1.5495008E-10 -1.125481E-14 3000.000000 4315.453170
+        231        PVAL CEO2 -1.518261193 1.90502404E-3 -8.3746045E-7  &
+        232            1.6160064E-10 -1.173446E-14 3000.000000 4318.274280
+        233        PVAL NDF3 -1.276698611 2.09665410E-3 -1.1992043E-6  &
+        234            3.0079494E-10 -2.839597E-14 2300.000000 3336.532430
+        235
+        236    PROP-DATA MULAND-1
+        237        IN-UNITS MET PRESSURE=bar TEMPERATURE=C DELTA-T=C PDROP=bar  &
+        238            INVERSE-PRES='1/bar' SHORT-LENGTH=mm
+        239        PROP-LIST MULAND
+        240        PVAL CU 80.78901828 -12127.32210 -10.25255770 1126.850000  &
+        241            1706.850000
+        242        PVAL "AL(OH)3" 80.89151368 -12127.32210 -10.25255770  &
+        243            1126.850000 1706.850000
+        244        PVAL CA 149.4476023 -67474.61000 -16.00712790 4493.850000  &
+        245            6468.750000
+        246        PVAL B 79.90337198 -12127.32210 -10.25255770 1126.850000  &
+        247            1706.850000
+        248        PVAL CAO 74.47732598 -27259.04230 -8.432322050 3396.850000  &
+        249            5686.650000
+        250        PVAL C 149.4476023 -67474.61000 -16.00712790 4493.850000  &
+        251            6468.750000
+        252
+        253    PROP-DATA PLXANT-1
+        254        IN-UNITS MET PRESSURE=bar TEMPERATURE=C DELTA-T=C PDROP=bar  &
+        255            INVERSE-PRES='1/bar' SHORT-LENGTH=mm
+        256        PROP-LIST PLXANT
+        257        PVAL B -44.25766566 5356.388130 0.0 0.0 5.994799840  &
+        258            -1.162411E-21 6.000000000 1126.850000 1726.850000
+        259
+        260    PROP-DATA SIGDIP-1
+        261        IN-UNITS MET PRESSURE=bar TEMPERATURE=C DELTA-T=C PDROP=bar  &
+        262            INVERSE-PRES='1/bar' SHORT-LENGTH=mm
+        263        PROP-LIST SIGDIP
+        264        PVAL NAOH 588.2138740 1.222222220 2.6830573E-10  &
+        265            -2.983081E-10 1.1991584E-10 1556.850000 2490.450000
+        266        PVAL CU 157.4081400 1.222222220 -4.410621E-10 4.9467696E-10  &
+        267            -1.969408E-10 1126.850000 1686.850000
+        268        PVAL B 157.4081400 1.222222220 -4.410621E-10 4.9467696E-10  &
+        269            -1.969408E-10 1126.850000 1686.850000
+        270        PVAL CAO 139.2135830 1.222222220 -7.262843E-11  &
+        271            7.9817071E-11 -3.224443E-11 3396.850000 5626.450000
+        272
+        273    PROP-DATA VSPOLY-1
+        274        IN-UNITS MET PRESSURE=bar TEMPERATURE=C DELTA-T=C  &
+        275            MOLE-VOLUME='cum/kmol' PDROP=bar INVERSE-PRES='1/bar'  &
+        276            SHORT-LENGTH=mm
+        277        PROP-LIST VSPOLY
+        278        PVAL NDPO4 0.046 0.0 0.0 0.0 0.0 273.150000 1273.150000
+        279        PVAL CEPO4 0.045 0.0 0.0 0.0 0.0 273.150000 1273.150000
+        280        PVAL LAPO4 0.046 0.0 0.0 0.0 0.0 273.150000 1273.150000
+        281        PVAL "ND(OH)3" 0.039 0.0 0.0 0.0 0.0 273.150000  &
+        282            1273.150000
+        283        PVAL "CE(OH)3" 0.04 0.0 0.0 0.0 0.0 273.150000  &
+        284            1273.150000
+        285        PVAL "TH(OH)4" 0.052 0.0 0.0 0.0 0.0 273.150000  &
+        286            1273.150000
+        287        PVAL CE2FE14B 0.14 0.0 0.0 0.0 0.0 273.150000  &
+        288            1273.150000
+        289        PVAL ND2FE14B 0.141 0.0 0.0 0.0 0.0 273.150000  &
+        290            1273.150000
+        291        PVAL "LA(OH)3" 0.041 0.0 0.0 0.0 0.0 273.150000  &
+        292            1273.150000
+        293
+        294    PCES-PROP-DATA
+        295        IN-UNITS MET MOLE-HEAT-CA='J/kmol-K' PRESSURE=bar  &
+        296            TEMPERATURE=C DELTA-T=C PDROP=bar INVERSE-PRES='1/bar'  &
+        297            SHORT-LENGTH=mm
+        298        CPS NDPO4 25 1.18e5
+        299
+        300    PCES-PROP-DATA
+        301        IN-UNITS MET MOLE-HEAT-CA='J/kmol-K' PRESSURE=bar  &
+        302            TEMPERATURE=C DELTA-T=C PDROP=bar INVERSE-PRES='1/bar'  &
+        303            SHORT-LENGTH=mm
+        304        CPS CEPO4 25 1.16e5
+        305
+        306    PCES-PROP-DATA
+        307        IN-UNITS MET MOLE-HEAT-CA='J/kmol-K' PRESSURE=bar  &
+        308            TEMPERATURE=C DELTA-T=C PDROP=bar INVERSE-PRES='1/bar'  &
+        309            SHORT-LENGTH=mm
+        310        CPS LAPO4 25 1.15e5
+        311
+        312    PCES-PROP-DATA
+        313        IN-UNITS MET MOLE-HEAT-CA='J/kmol-K' PRESSURE=bar  &
+        314            TEMPERATURE=C DELTA-T=C PDROP=bar INVERSE-PRES='1/bar'  &
+        315            SHORT-LENGTH=mm
+        316        CPS "ND(OH)3" 25 1.12e5
+        317
+        318    PCES-PROP-DATA
+        319        IN-UNITS MET MOLE-HEAT-CA='J/kmol-K' PRESSURE=bar  &
+        320            TEMPERATURE=C DELTA-T=C PDROP=bar INVERSE-PRES='1/bar'  &
+        321            SHORT-LENGTH=mm
+        322        CPS "CE(OH)3" 25 1.12e5
+        323
+        324    PCES-PROP-DATA
+        325        IN-UNITS MET MOLE-HEAT-CA='J/kmol-K' PRESSURE=bar  &
+        326            TEMPERATURE=C DELTA-T=C PDROP=bar INVERSE-PRES='1/bar'  &
+        327            SHORT-LENGTH=mm
+        328        CPS "LA(OH)3" 25 1.10e5
+        329
+        330    PCES-PROP-DATA
+        331        IN-UNITS MET MOLE-HEAT-CA='J/kmol-K' PRESSURE=bar  &
+        332            TEMPERATURE=C DELTA-T=C PDROP=bar INVERSE-PRES='1/bar'  &
+        333            SHORT-LENGTH=mm
+        334        CPS "TH(OH)4" 25 1.35e5
+        335
+        336    PCES-PROP-DATA
+        337        IN-UNITS MET MOLE-HEAT-CA='J/kmol-K' PRESSURE=bar  &
+        338            TEMPERATURE=C DELTA-T=C PDROP=bar INVERSE-PRES='1/bar'  &
+        339            SHORT-LENGTH=mm
+        340        CPS CE2FE14B 25 4.40e5
+        341
+        342    PCES-PROP-DATA
+        343        IN-UNITS MET MOLE-HEAT-CA='J/kmol-K' PRESSURE=bar  &
+        344            TEMPERATURE=C DELTA-T=C PDROP=bar INVERSE-PRES='1/bar'  &
+        345            SHORT-LENGTH=mm
+        346        CPS ND2FE14B 25 4.35e5
+        347
+        348    DEF-STREAMS MIXCISLD MONAZ-IN NAOH-SOL HCL-NEUT NAOH-SCR  &
+        349            SCRAP-IN
+        350
+        351    DEF-STREAMS CONVEN DUMMY
+        352
+        353    STREAM BFEED
+        354        SUBSTREAM MIXED TEMP=25. PRES=1.013
+        355        MOLE-FLOW B 1.
+        356
+        357    STREAM DUMMY
+        358        SUBSTREAM MIXED TEMP=25. PRES=1.013
+        359        MOLE-FLOW H2O 1.
+        360
+        361    STREAM FEFEED
+        362        SUBSTREAM MIXED TEMP=25. PRES=1.013
+        363        MOLE-FLOW FE 14.
+        364
+        365    STREAM HCL-NEUT
+        366        SUBSTREAM MIXED TEMP=25. PRES=1.013
+        367        MOLE-FLOW HCL 5.5 / H2O 20.
+        368
+        369    STREAM MONAZ-IN
+        370        SUBSTREAM CISOLID TEMP=25. PRES=1.013
+        371        MOLE-FLOW NDPO4 2.041 / CEPO4 5.1 / LAPO4 2.5 / THO2  &
+        372            0.85
+        373
+        374    STREAM NAOH-SCR
+        375        SUBSTREAM MIXED TEMP=25. PRES=1.013
+        376        MOLE-FLOW NAOH 0.5 / H2O 15.
+        377
+        378    STREAM NAOH-SOL
+        379        SUBSTREAM MIXED TEMP=25. PRES=4.
+        380        MOLE-FLOW NAOH 35. / H2O 80.
+        381
+        382    STREAM SCRAP-IN
+        383        SUBSTREAM MIXED TEMP=25. PRES=1.013
+        384        MOLE-FLOW ND2O3 0.3 / AL 0.05 / CU 0.02 / FE 4.2 /  &
+        385            B 0.3
+        386
+        387    BLOCK B3 MIXER
+        388        PARAM
+        389
+        390    BLOCK OX-BLEND MIXER
+        391        PARAM PRES=1.013
+        392
+        393    BLOCK B4 FSPLIT
+        394        FRAC TO-MSEFL 0.2 / TO-MSECL 0.2
+        395
+        396    BLOCK CALC-SEP SEP
+        397        PARAM
+        398        FRAC STREAM=CALC-VAP SUBSTREAM=MIXED COMPS=ND2O3 CEO2  &
+        399            FRACS=1. 1.
+        400
+        401    BLOCK CL-SEP SEP
+        402        PARAM
+        403        FRAC STREAM=ND-MSECL SUBSTREAM=MIXED COMPS=THO2 ND2O3  &
+        404            CEO2 CE2FE14B ND2FE14B AL CU "AL(OH)3" "CU(OH)2" FE B  &
+        405            CACL2 HCL CL2 H2O FRACS=1. 1. 1. 1. 1. 1. 1. 1.  &
+        406            1. 1. 1. 1. 1. 1. 1.
+        407
+        408    BLOCK FLSEP SEP
+        409        PARAM
+        410        FRAC STREAM=GHG-FL SUBSTREAM=MIXED COMPS=CO2 CF4 C2F6 AR  &
+        411            H2O FRACS=1. 1. 1. 1. 1.
+        412
+        413    BLOCK SLUD-SP SEP
+        414        PARAM
+        415        FRAC STREAM=SCRAP-OX SUBSTREAM=MIXED COMPS=ND2O3 AL CU  &
+        416            "AL(OH)3" "CU(OH)2" FE B H2O FRACS=1. 1. 1. 0. 0.  &
+        417            1. 1. 0.
+        418
+        419    BLOCK SX-SPLIT SEP
+        420        PARAM
+        421        FRAC STREAM=NDCE-OH SUBSTREAM=MIXED COMPS="ND(OH)3"  &
+        422            "CE(OH)3" FRACS=0.98 0.08
+        423
+        424    BLOCK WASH-1 SEP
+        425        PARAM
+        426        FRAC STREAM=RE-CAKE SUBSTREAM=MIXED COMPS="ND(OH)3"  &
+        427            "CE(OH)3" FRACS=1. 1.
+        428
+        429    BLOCK HEAT-101 HEATER
+        430        PARAM TEMP=1100. PRES=1.013 DPPARMOPT=NO
+        431
+        432    BLOCK CALC-1 RSTOIC
+        433        PARAM TEMP=850. PRES=1.013
+        434        STOIC 1 CISOLID "ND(OH)3" -2. / ND2O3 1. / MIXED H2O  &
+        435            3.
+        436        STOIC 2 CISOLID "CE(OH)3" -2. / CE2O3 1. / MIXED H2O  &
+        437            3.
+        438        CONV 1 CISOLID "ND(OH)3" 1.
+        439        CONV 2 CISOLID "CE(OH)3" 1.
+        440
+        441    BLOCK DIGEST-1 RSTOIC
+        442        PARAM TEMP=140. PRES=4.
+        443        STOIC 1 CISOLID NDPO4 -1. / MIXED NAOH -3. / CISOLID  &
+        444            "ND(OH)3" 1. / NA3PO4 1.
+        445        STOIC 2 CISOLID CEPO4 -1. / MIXED NAOH -3. / CISOLID  &
+        446            "CE(OH)3" 1. / NA3PO4 1.
+        447        STOIC 3 CISOLID LAPO4 -1. / MIXED NAOH -3. / CISOLID  &
+        448            "LA(OH)3" 1. / NA3PO4 1.
+        449        CONV 1 CISOLID NDPO4 1.
+        450        CONV 2 CISOLID CEPO4 1.
+        451        CONV 3 CISOLID LAPO4 1.
+        452
+        453    BLOCK MSE-CL RSTOIC
+        454        PARAM TEMP=500. PRES=1.013
+        455        STOIC 1 CISOLID ND2O3 -1. / MIXED HCL -6. / CISOLID  &
+        456            NDCL3 2. / MIXED H2O 3.
+        457        STOIC 2 CISOLID NDCL3 -2. / ND 2. / MIXED CL2 3.
+        458        CONV 1 CISOLID ND2O3 0.98
+        459        CONV 2 CISOLID NDCL3 0.98
+        460
+        461    BLOCK MSE-FL RSTOIC
+        462        PARAM TEMP=1080. PRES=1.013
+        463        STOIC 1 CISOLID ND2O3 -2. / C -3. / ND 4. / MIXED  &
+        464            CO2 3.
+        465        STOIC 2 CISOLID NDF3 -4. / C -3. / ND 4. / MIXED CF4  &
+        466            3.
+        467        STOIC 3 CISOLID NDF3 -2. / C -2. / ND 2. / MIXED  &
+        468            C2F6 1.
+        469        CONV 1 CISOLID ND2O3 0.98
+        470        CONV 2 CISOLID NDF3 0.002
+        471        CONV 3 CISOLID NDF3 0.0002
+        472
+        473    BLOCK NEUT-TH RSTOIC
+        474        PARAM TEMP=60. PRES=1.013
+        475        STOIC 1 CISOLID THO2 -1. / MIXED H2O -2. / CISOLID  &
+        476            "TH(OH)4" 1.
+        477        CONV 1 CISOLID THO2 0.995
+        478
+        479    BLOCK SLUD-PR RSTOIC
+        480        PARAM TEMP=50. PRES=1.013
+        481        STOIC 1 CISOLID AL -1. / MIXED H2O -3. / CISOLID  &
+        482            "AL(OH)3" 1. / MIXED H2 1.5
+        483        STOIC 2 CISOLID CU -1. / MIXED H2O -2. / CISOLID  &
+        484            "CU(OH)2" 1. / MIXED H2 1.
+        485        CONV 1 CISOLID AL 0.9
+        486        CONV 2 CISOLID CU 0.9
+        487
+        488    BLOCK B1 RYIELD
+        489        PARAM TEMP=1100. PRES=1.013
+        490        MOLE-YIELD CISOLID CE2FE14B 1. / ND2FE14B 1. / CAO 7.
+        491
+        492    EO-CONV-OPTI
+        493
+        494    STREAM-REPOR MOLEFLOW
+        495
+        496    PROPERTY-REP PCES NOPARAM-PLUS
+        497    ;
+        498    ;
+        499    ;
+        500    ;
+        501    ;
+ *** INPUT TRANSLATOR MESSAGES ***
+
+  *** THIS RUN USES THE PROPERTIES ENTERPRISE DATABASE ***
+      SQLLOCALDB.APESV110 : (DATAVERSION - 37.0.0.22)                         
+      SQLLOCALDB.APV110 : (DATAVERSION - 37.0.0.27)                           
+      SQLLOCALDB.FACTV110 : (DATAVERSION - 37.0.0.11)                         
+      SQLLOCALDB.NISTV110 : (DATAVERSION - 37.0.0.27)                         
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT NDPO4 HAS NOT BEEN DEFINED.                       
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT CEPO4 HAS NOT BEEN DEFINED.                       
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT LAPO4 HAS NOT BEEN DEFINED.                       
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT THO2 HAS NOT BEEN DEFINED.                        
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT NAOH HAS NOT BEEN DEFINED.                        
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT NA3PO4 HAS NOT BEEN DEFINED.                      
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT ND(OH)3 HAS NOT BEEN DEFINED.                     
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT CE(OH)3 HAS NOT BEEN DEFINED.                     
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT TH(OH)4 HAS NOT BEEN DEFINED.                     
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT ND2O3 HAS NOT BEEN DEFINED.                       
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT CEO2 HAS NOT BEEN DEFINED.                        
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT NDCL3 HAS NOT BEEN DEFINED.                       
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT ND HAS NOT BEEN DEFINED.                          
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT CE2FE14B HAS NOT BEEN DEFINED.                    
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT ND2FE14B HAS NOT BEEN DEFINED.                    
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT AL HAS NOT BEEN DEFINED.                          
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT CU HAS NOT BEEN DEFINED.                          
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT AL(OH)3 HAS NOT BEEN DEFINED.                     
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT CU(OH)2 HAS NOT BEEN DEFINED.                     
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT CA HAS NOT BEEN DEFINED.                          
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT FE HAS NOT BEEN DEFINED.                          
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT B HAS NOT BEEN DEFINED.                           
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT CAO HAS NOT BEEN DEFINED.                         
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT CACL2 HAS NOT BEEN DEFINED.                       
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT HCL HAS NOT BEEN DEFINED.                         
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT CL2 HAS NOT BEEN DEFINED.                         
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT C HAS NOT BEEN DEFINED.                           
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT CO2 HAS NOT BEEN DEFINED.                         
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT CF4 HAS NOT BEEN DEFINED.                         
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT C2F6 HAS NOT BEEN DEFINED.                        
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT AR HAS NOT BEEN DEFINED.                          
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT H2 HAS NOT BEEN DEFINED.                          
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT H2O HAS NOT BEEN DEFINED.                         
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT LA(OH)3 HAS NOT BEEN DEFINED.                     
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT O2 HAS NOT BEEN DEFINED.                          
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT NDF3 HAS NOT BEEN DEFINED.                        
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT CE2O3 HAS NOT BEEN DEFINED.                       
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM                  (PCERTE.10)      
+      STRUCTURE FOR COMPONENT CAF2 HAS NOT BEEN DEFINED.                        
+      PCES CANNOT USE GROUP-CONTRIBUTION METHODS TO ESTIMATE MISSING PROPERTIES.
+
+  *   WARNING IN PHYSICAL PROPERTY SYSTEM                      (LCLIMS.4)       
+      PARAMETER TC/ELEMENT  1 (DATA SET 1)                                      
+      UPPER BOUND VIOLATED FOR COMPONENT AL                                     
+      VALUE =   9300.0    , UPPER BOUND =   7000.0                              
+
+  *   WARNING IN PHYSICAL PROPERTY SYSTEM                      (LCLIMS.4)       
+      PARAMETER TC/ELEMENT  1 (DATA SET 1)                                      
+      UPPER BOUND VIOLATED FOR COMPONENT FE                                     
+      VALUE =   9340.0    , UPPER BOUND =   7000.0                              
+
+  *   WARNING IN PHYSICAL PROPERTY SYSTEM                      (LCLIMS.4)       
+      PARAMETER PC/ELEMENT  1 (DATA SET 1)                                      
+      UPPER BOUND VIOLATED FOR COMPONENT FE                                     
+      VALUE =  0.10150E+10, UPPER BOUND =  0.10000E+10                          
+
+  *   WARNING IN PHYSICAL PROPERTY SYSTEM                      (LCLIMS.4)       
+      PARAMETER DHVLWT/ELEMENT  1 (DATA SET 1)                                  
+      UPPER BOUND VIOLATED FOR COMPONENT NDPO4                                  
+      VALUE =  0.61336E+09, UPPER BOUND =  0.60000E+09                          
+
+  *   WARNING IN PHYSICAL PROPERTY SYSTEM                      (LCLIMS.4)       
+      PARAMETER DHVLWT/ELEMENT  1 (DATA SET 1)                                  
+      UPPER BOUND VIOLATED FOR COMPONENT CEPO4                                  
+      VALUE =  0.61934E+09, UPPER BOUND =  0.60000E+09                          
+
+  *   WARNING IN PHYSICAL PROPERTY SYSTEM                      (LCLIMS.4)       
+      PARAMETER DHVLWT/ELEMENT  1 (DATA SET 1)                                  
+      UPPER BOUND VIOLATED FOR COMPONENT LAPO4                                  
+      VALUE =  0.62114E+09, UPPER BOUND =  0.60000E+09                          
+
+  *   WARNING IN PHYSICAL PROPERTY SYSTEM                      (LCLIMS.4)       
+      PARAMETER DHVLWT/ELEMENT  1 (DATA SET 1)                                  
+      UPPER BOUND VIOLATED FOR COMPONENT ND(OH)3                                
+      VALUE =  0.69089E+09, UPPER BOUND =  0.60000E+09                          
+
+  *   WARNING IN PHYSICAL PROPERTY SYSTEM                      (LCLIMS.4)       
+      PARAMETER DHVLWT/ELEMENT  1 (DATA SET 1)                                  
+      UPPER BOUND VIOLATED FOR COMPONENT CE(OH)3                                
+      VALUE =  0.70008E+09, UPPER BOUND =  0.60000E+09                          
+
+  *   WARNING IN PHYSICAL PROPERTY SYSTEM                      (LCLIMS.4)       
+      PARAMETER DHVLWT/ELEMENT  1 (DATA SET 1)                                  
+      UPPER BOUND VIOLATED FOR COMPONENT CEO2                                   
+      VALUE =  0.74851E+09, UPPER BOUND =  0.60000E+09                          
+
+  *   WARNING IN PHYSICAL PROPERTY SYSTEM                      (LCLIMS.4)       
+      PARAMETER DHVLWT/ELEMENT  1 (DATA SET 1)                                  
+      UPPER BOUND VIOLATED FOR COMPONENT ND                                     
+      VALUE =  0.87347E+09, UPPER BOUND =  0.60000E+09                          
+
+  *   WARNING IN PHYSICAL PROPERTY SYSTEM                      (LCLIMS.4)       
+      PARAMETER DHVLWT/ELEMENT  1 (DATA SET 1)                                  
+      UPPER BOUND VIOLATED FOR COMPONENT CAO                                    
+      VALUE =  0.22559E+10, UPPER BOUND =  0.60000E+09                          
+
+  *   WARNING IN PHYSICAL PROPERTY SYSTEM                      (LCLIMS.4)       
+      PARAMETER DHVLWT/ELEMENT  1 (DATA SET 1)                                  
+      UPPER BOUND VIOLATED FOR COMPONENT LA(OH)3                                
+      VALUE =  0.70286E+09, UPPER BOUND =  0.60000E+09                          
+
+  *   WARNING IN PHYSICAL PROPERTY SYSTEM                      (LCLIMS.4)       
+      PARAMETER DHVLWT/ELEMENT  3 (DATA SET 1)                                  
+      UPPER BOUND VIOLATED FOR COMPONENT NAOH                                   
+      VALUE =   2.1002    , UPPER BOUND =   2.0000                              
+
+  *   WARNING IN PHYSICAL PROPERTY SYSTEM                      (LCLIMS.3)       
+      PARAMETER DHVLWT/ELEMENT  4 (DATA SET 1)                                  
+      LOWER BOUND VIOLATED FOR COMPONENT NAOH                                   
+      VALUE =  -5.1627    , LOWER BOUND =  -2.0000                              
+
+  *   WARNING IN PHYSICAL PROPERTY SYSTEM                      (LCLIMS.3)       
+      PARAMETER DHVLWT/ELEMENT  4 (DATA SET 1)                                  
+      LOWER BOUND VIOLATED FOR COMPONENT B                                      
+      VALUE =  -3.2770    , LOWER BOUND =  -2.0000                              
+
+  *   WARNING IN PHYSICAL PROPERTY SYSTEM                      (LCLIMS.4)       
+      PARAMETER DHVLB/ELEMENT  1 (DATA SET 1)                                   
+      UPPER BOUND VIOLATED FOR COMPONENT NDPO4                                  
+      VALUE =  0.61336E+09, UPPER BOUND =  0.60000E+09                          
+
+  *   WARNING IN PHYSICAL PROPERTY SYSTEM                      (LCLIMS.4)       
+      PARAMETER DHVLB/ELEMENT  1 (DATA SET 1)                                   
+      UPPER BOUND VIOLATED FOR COMPONENT CEPO4                                  
+      VALUE =  0.61934E+09, UPPER BOUND =  0.60000E+09                          
+
+  *   WARNING IN PHYSICAL PROPERTY SYSTEM                      (LCLIMS.4)       
+      PARAMETER DHVLB/ELEMENT  1 (DATA SET 1)                                   
+      UPPER BOUND VIOLATED FOR COMPONENT LAPO4                                  
+      VALUE =  0.62114E+09, UPPER BOUND =  0.60000E+09                          
+
+  *   WARNING IN PHYSICAL PROPERTY SYSTEM                      (LCLIMS.4)       
+      PARAMETER DHVLB/ELEMENT  1 (DATA SET 1)                                   
+      UPPER BOUND VIOLATED FOR COMPONENT ND(OH)3                                
+      VALUE =  0.69089E+09, UPPER BOUND =  0.60000E+09                          
+
+  *   WARNING IN PHYSICAL PROPERTY SYSTEM                      (LCLIMS.4)       
+      PARAMETER DHVLB/ELEMENT  1 (DATA SET 1)                                   
+      UPPER BOUND VIOLATED FOR COMPONENT CE(OH)3                                
+      VALUE =  0.70008E+09, UPPER BOUND =  0.60000E+09                          
+
+  *   WARNING IN PHYSICAL PROPERTY SYSTEM                      (LCLIMS.4)       
+      PARAMETER DHVLB/ELEMENT  1 (DATA SET 1)                                   
+      UPPER BOUND VIOLATED FOR COMPONENT CEO2                                   
+      VALUE =  0.74851E+09, UPPER BOUND =  0.60000E+09                          
+
+  *   WARNING IN PHYSICAL PROPERTY SYSTEM                      (LCLIMS.4)       
+      PARAMETER DHVLB/ELEMENT  1 (DATA SET 1)                                   
+      UPPER BOUND VIOLATED FOR COMPONENT ND                                     
+      VALUE =  0.87347E+09, UPPER BOUND =  0.60000E+09                          
+
+  *   WARNING IN PHYSICAL PROPERTY SYSTEM                      (LCLIMS.4)       
+      PARAMETER DHVLB/ELEMENT  1 (DATA SET 1)                                   
+      UPPER BOUND VIOLATED FOR COMPONENT LA(OH)3                                
+      VALUE =  0.70286E+09, UPPER BOUND =  0.60000E+09                          
+
+  *   WARNING IN PHYSICAL PROPERTY SYSTEM                      (LCCHCK.1)       
+      PARAMETER PLXANT (DATA SET 1) FOR COMPONENT NAOH:                         
+      UNREASONABLE VAPOR PRESSURE CALCULATED AT NORMAL BOILING POINT.           
+      VALUE SHOULD BE WITHIN 10% OF 1D5 N/SQM.  PLEASE CHECK YOUR INPUT         
+      FOR THE ANTOINE PARAMETERS.                                               
+ 
+ 
+
+ PDF updated                                                                      TIME =     13.98
+
+      INFORMATION IN PHYSICAL PROPERTY SYSTEM WHILE INITIALIZING PROPERTY       
+      MODELS                                                   (HL002.2)        
+      LIQUID ENTHALPY MODEL DHL0DIP USES DIPPR EQ. 114 FOR COMPONENT H2         
+      WITH TREFHL =    298.15 K.  TREFHL > TC (33.19 K).  LIQUID ENTHALPY       
+      CANNOT BE CALCULATED.  TREFHL SET TO TB (20.39 K).                        
+
+ *** CALCULATION TRACE ***
+
+
+
+      ENTHALPY CALCULATION FOR STREAM DUMMY                                       TIME =      0.00
+      KODE = 2  NTRIAL =   1  T = 298.1500  P =  101300.      V =  0.00000      Q =  0.00000    
+ *** FLOWSHEET ANALYSIS MESSAGES ***
+
+ FLOWSHEET CONNECTIVITY BY STREAMS       
+
+   STREAM     SOURCE     DEST           STREAM     SOURCE     DEST
+   NAOH-SOL   ----       DIGEST-1       MONAZ-IN   ----       DIGEST-1
+   HCL-NEUT   ----       NEUT-TH        NAOH-SCR   ----       SLUD-PR 
+   SCRAP-IN   ----       SLUD-PR        BFEED      ----       B3      
+   FEFEED     ----       B3             DIG-SLR    DIGEST-1   NEUT-TH 
+   NEUT-SLR   NEUT-TH    WASH-1         TH-TSP-W   WASH-1     ----    
+   RE-CAKE    WASH-1     SX-SPLIT       CE-LA-BP   SX-SPLIT   ----    
+   NDCE-OH    SX-SPLIT   CALC-1         CALC-STR   CALC-1     CALC-SEP
+   CALC-VAP   CALC-SEP   ----           PRIM-OX    CALC-SEP   OX-BLEND
+   SCR-SLR    SLUD-PR    SLUD-SP        SCRAP-OX   SLUD-SP    OX-BLEND
+   S5         SLUD-SP    ----           HYB-OX     OX-BLEND   B4      
+   TO-MSEFL   B4         MSE-FL         TO-MSECL   B4         MSE-CL  
+   TO-RD      B4         B3             S1         MSE-FL     FLSEP   
+   S2         MSE-CL     CL-SEP         GHG-FL     FLSEP      ----    
+   ND-MSEFL   FLSEP      ----           CL2-REC    CL-SEP     ----    
+   ND-MSECL   CL-SEP     ----           MIXEDRAW   B3         HEAT-101
+   HOTFEED    HEAT-101   B1             S3         B1         ----    
+
+ FLOWSHEET CONNECTIVITY BY BLOCKS        
+
+   BLOCK        INLETS                         OUTLETS
+   DIGEST-1     MONAZ-IN NAOH-SOL              DIG-SLR                     
+   NEUT-TH      DIG-SLR HCL-NEUT               NEUT-SLR                    
+   WASH-1       NEUT-SLR                       TH-TSP-W RE-CAKE            
+   SX-SPLIT     RE-CAKE                        CE-LA-BP NDCE-OH            
+   CALC-1       NDCE-OH                        CALC-STR                    
+   CALC-SEP     CALC-STR                       CALC-VAP PRIM-OX            
+   SLUD-PR      SCRAP-IN NAOH-SCR              SCR-SLR                     
+   SLUD-SP      SCR-SLR                        SCRAP-OX S5                 
+   OX-BLEND     SCRAP-OX PRIM-OX               HYB-OX                      
+   B4           HYB-OX                         TO-MSEFL TO-MSECL TO-RD     
+   MSE-FL       TO-MSEFL                       S1                          
+   MSE-CL       TO-MSECL                       S2                          
+   FLSEP        S1                             GHG-FL ND-MSEFL             
+   CL-SEP       S2                             CL2-REC ND-MSECL            
+   B3           TO-RD FEFEED BFEED             MIXEDRAW                    
+   HEAT-101     MIXEDRAW                       HOTFEED                     
+   B1           HOTFEED                        S3                          
+
+      COMPUTATION ORDER FOR THE FLOWSHEET IS:
+      SLUD-PR SLUD-SP DIGEST-1 NEUT-TH WASH-1 SX-SPLIT CALC-1 CALC-SEP 
+      OX-BLEND B4 MSE-FL FLSEP MSE-CL CL-SEP B3 HEAT-101 B1 
+
+Calculations begin                                                              time      0.26
+
+
+ SIMULATION CALCULATIONS BEGIN                                                    TIME =      0.26
+
+      ENTHALPY CALCULATION FOR INLET STREAM SCRAP-IN OF BLOCK SLUD-PR             TIME =      0.26
+      SUBSTREAM MIXED   
+      KODE = 2   NO. TEMP ITER =    1     TEMP =  298.150    
+      KPHASE =    3 KODE =    2 T =  298.150     P =  101300.     Q =  0.00000    
+
+      ENTHALPY CALCULATION FOR INLET STREAM NAOH-SCR OF BLOCK SLUD-PR             TIME =      0.27
+      SUBSTREAM MIXED   
+      KODE = 2  NTRIAL =   3  T = 298.1500  P =  101300.      V =  0.00000      Q =  0.00000    
+
+      UOS BLOCK SLUD-PR  MODEL: RSTOIC                                            TIME =      0.27
+      KODE = 2  NTRIAL =   3  T =  323.150      P =  101300.      V =  0.00000      Q =  9190.43    
+
+      UOS BLOCK SLUD-SP  MODEL: SEP                                               TIME =      0.27
+      ---FLASH OUTLET STREAM SCRAP-OX:
+      KODE = 2   NO. TEMP ITER =    1     TEMP =  323.150    
+      KPHASE =    3 KODE =    2 T =  323.150     P =  101300.     Q =  0.00000    
+      ---FLASH OUTLET STREAM S5      :
+      KODE = 2  NTRIAL =   3  T =  323.150      P =  101300.      V =  0.00000      Q =  0.00000    
+
+      ENTHALPY CALCULATION FOR INLET STREAM MONAZ-IN OF BLOCK DIGEST-1            TIME =      0.27
+      SUBSTREAM CISOLID 
+      KODE =    2 T =  298.150     P =  101300.     Q =  0.00000     HCS =-1.909841E+09
+
+      ENTHALPY CALCULATION FOR INLET STREAM NAOH-SOL OF BLOCK DIGEST-1            TIME =      0.27
+      SUBSTREAM MIXED   
+      KODE = 2  NTRIAL =   3  T = 298.1500  P =  400000.      V =  0.00000      Q =  0.00000    
+
+      UOS BLOCK DIGEST-1 MODEL: RSTOIC                                            TIME =      0.27
+      KODE = 2  NTRIAL =   3  T =  413.150      P =  400000.      V =  0.00000      Q =-1.098174E+06
+
+      ENTHALPY CALCULATION FOR INLET STREAM HCL-NEUT OF BLOCK NEUT-TH             TIME =      0.27
+      SUBSTREAM MIXED   
+      KODE = 2  NTRIAL =   1  T = 298.1500  P =  101300.      V = 0.205461      Q =  0.00000    
+
+      UOS BLOCK NEUT-TH  MODEL: RSTOIC                                            TIME =      0.27
+      KODE = 2  NTRIAL =   3  T =  333.150      P =  101300.      V = 5.160735E-02  Q = -172453.    
+
+      UOS BLOCK WASH-1   MODEL: SEP                                               TIME =      0.27
+
+  *   WARNING WHILE EXECUTING UNIT OPERATIONS BLOCK: "WASH-1" (MODEL: "SEP")    
+                                                               (USP03.1)        
+      OUTLET STREAM "TH-TSP-W" HAS ZERO FLOW. FLASH CALCULATIONS BYPASSED.      
+      ---FLASH OUTLET STREAM RE-CAKE :
+      KODE = 2  NTRIAL =   3  T =  333.150      P =  101300.      V = 5.160735E-02  Q =  0.00000    
+
+      UOS BLOCK SX-SPLIT MODEL: SEP                                               TIME =      0.27
+
+  *   WARNING WHILE EXECUTING UNIT OPERATIONS BLOCK: "SX-SPLIT" (MODEL: "SEP")  
+                                                               (USP03.1)        
+      OUTLET STREAM "CE-LA-BP" HAS ZERO FLOW. FLASH CALCULATIONS BYPASSED.      
+      ---FLASH OUTLET STREAM NDCE-OH :
+      KODE = 2  NTRIAL =   3  T =  333.150      P =  101300.      V = 5.160735E-02  Q =  0.00000    
+
+      UOS BLOCK CALC-1   MODEL: RSTOIC                                            TIME =      0.27
+      KODE = 2  NTRIAL =   1  T =  1123.15      P =  101300.      V = 0.956749      Q = 3.268915E+06
+
+      UOS BLOCK CALC-SEP MODEL: SEP                                               TIME =      0.27
+
+  *   WARNING WHILE EXECUTING UNIT OPERATIONS BLOCK: "CALC-SEP" (MODEL: "SEP")  
+                                                               (USP03.1)        
+      OUTLET STREAM "CALC-VAP" HAS ZERO FLOW. FLASH CALCULATIONS BYPASSED.      
+      ---FLASH OUTLET STREAM PRIM-OX :
+      KODE = 2  NTRIAL =   1  T =  1123.15      P =  101300.      V = 0.956749      Q =  0.00000    
+
+      UOS BLOCK OX-BLEND MODEL: MIXER                                             TIME =      0.28
+      KODE = 1  NTRIAL =  11  T =  1109.76      P =  101300.      V = 0.955495      Q =  0.00000    
+
+      UOS BLOCK B4       MODEL: FSPLIT                                            TIME =      0.28
+      SPLIT FRACTIONS:  0.20000D+00    0.20000D+00    0.60000D+00
+
+      UOS BLOCK MSE-FL   MODEL: RSTOIC                                            TIME =      0.28
+
+  *   WARNING WHILE EXECUTING UNIT OPERATIONS BLOCK: "MSE-FL" (MODEL: "RSTOIC") 
+                                                               (URE07.2)        
+      REACTION NO. "1" IS DROPPED BECAUSE                                       
+      REACTANT "C" HAS ZERO INLET FLOW RATE                                     
+      AND ITS CALCULATED OUTLET FLOW RATE IS LESS THAN ZERO.                    
+
+  *   WARNING WHILE EXECUTING UNIT OPERATIONS BLOCK: "MSE-FL" (MODEL: "RSTOIC") 
+                                                               (URE07.2)        
+      REACTION NO. "2" IS DROPPED BECAUSE                                       
+      REACTANT "C" HAS ZERO INLET FLOW RATE                                     
+      AND ITS CALCULATED OUTLET FLOW RATE IS LESS THAN ZERO.                    
+
+  *   WARNING WHILE EXECUTING UNIT OPERATIONS BLOCK: "MSE-FL" (MODEL: "RSTOIC") 
+                                                               (URE07.2)        
+      REACTION NO. "3" IS DROPPED BECAUSE                                       
+      REACTANT "C" HAS ZERO INLET FLOW RATE                                     
+      AND ITS CALCULATED OUTLET FLOW RATE IS LESS THAN ZERO.                    
+
+  *   WARNING WHILE EXECUTING UNIT OPERATIONS BLOCK: "MSE-FL" (MODEL: "RSTOIC") 
+                                                               (URE07.5)        
+      NO REACTIONS ARE ACTIVE - PROCEEDING WITH OUTLET FLASH                    
+      KODE = 2  NTRIAL =   1  T =  1353.15      P =  101300.      V =  1.00000      Q =  153464.    
+
+      UOS BLOCK FLSEP    MODEL: SEP                                               TIME =      0.28
+      ---FLASH OUTLET STREAM GHG-FL  :
+      KODE = 2  NTRIAL =   1  T =  1353.15      P =  101300.      V =  1.00000      Q =  0.00000    
+      ---FLASH OUTLET STREAM ND-MSEFL:
+      KODE = 2  NTRIAL =   1  T =  1353.15      P =  101300.      V = 0.534033      Q =  0.00000    
+
+      UOS BLOCK MSE-CL   MODEL: RSTOIC                                            TIME =      0.28
+
+  *   WARNING WHILE EXECUTING UNIT OPERATIONS BLOCK: "MSE-CL" (MODEL: "RSTOIC") 
+                                                               (URE07.3)        
+      COMPONENT "HCL" IN SUBSTREAM "MIXED" HAS ZERO                             
+      FLOWRATE IN THE OUTLET STREAM. FRACTIONAL CONVERSION                      
+      HAS BEEN MODIFIED BY A FACTOR OF "0.9165842"                              
+      KODE = 2  NTRIAL =   1  T =  773.150      P =  101300.      V = 0.948370      Q = -195529.    
+
+      UOS BLOCK CL-SEP   MODEL: SEP                                               TIME =      0.28
+
+  *   WARNING WHILE EXECUTING UNIT OPERATIONS BLOCK: "CL-SEP" (MODEL: "SEP")    
+                                                               (USP03.1)        
+      OUTLET STREAM "CL2-REC" HAS ZERO FLOW. FLASH CALCULATIONS BYPASSED.       
+      ---FLASH OUTLET STREAM ND-MSECL:
+      KODE = 2  NTRIAL =   1  T =  773.150      P =  101300.      V = 0.948370      Q =  0.00000    
+
+      ENTHALPY CALCULATION FOR INLET STREAM FEFEED OF BLOCK B3                    TIME =      0.28
+      SUBSTREAM MIXED   
+      KODE = 2   NO. TEMP ITER =    1     TEMP =  298.150    
+      KPHASE =    3 KODE =    2 T =  298.150     P =  101300.     Q =  0.00000    
+
+      ENTHALPY CALCULATION FOR INLET STREAM BFEED OF BLOCK B3                     TIME =      0.28
+      SUBSTREAM MIXED   
+      KODE = 2   NO. TEMP ITER =    1     TEMP =  298.150    
+      KPHASE =    3 KODE =    2 T =  298.150     P =  101300.     Q =  0.00000    
+
+      UOS BLOCK B3       MODEL: MIXER                                             TIME =      0.28
+      KODE = 1  NTRIAL =  10  T =  1055.37      P =  101300.      V = 0.952174      Q =  0.00000    
+
+      UOS BLOCK HEAT-101 MODEL: HEATER                                            TIME =      0.28
+      KODE = 2  NTRIAL =   1  T =  1373.15      P =  101300.      V =  1.00000      Q =  631869.    
+
+      UOS BLOCK B1       MODEL: RYIELD                                            TIME =      0.28
+
+  *   WARNING WHILE EXECUTING UNIT OPERATIONS BLOCK: "B1" (MODEL: "RYIELD")     
+                                                               (URE01.2)        
+      SPECIFIED YIELDS HAVE BEEN NORMALIZED BY A FACTOR OF (2546.69)            
+      TO MAINTAIN AN OVERALL MATERIAL BALANCE.                                  
+      KODE =    2 T =  1373.15     P =  101300.     Q = 8.623232E+06 HCS = 1.212431E+08
+
+      GENERATING RESULTS FOR UOS BLOCK HEAT-101 MODEL: HEATER                     TIME =      0.29
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+
+
+*** INPUT SPECIFICATION MESSAGES ***
+
+ THE FOLLOWING PARAGRAPH(S) WERE DELETED:
+
+ DELETE
+   BLOCK        "B1      "
+
+ CHANGES WERE MADE TO PROP-DATA    PCES-1   11/23/2026   21:08:48:99 
+ PROP-DATA PCES-1
+     IN-UNITS MET PRESSURE=BAR TEMPERATURE=C DELTA-T=C PDROP=BAR  &
+         INVERSE-PRES='1/BAR' SHORT-LENGTH=MM
+     PROP-LIST TC / DHVLB / VLSTD
+     PVAL NDPO4 4353.917900 / 1.46499522E+5 / 0.0
+     PVAL CEPO4 4354.577100 / 1.47926803E+5 / 0.0
+     PVAL LAPO4 4354.770700 / 1.48356066E+5 / 0.0
+     PVAL "ND(OH)3" 4360.949900 / 1.65016671E+5 / 0.0
+     PVAL "CE(OH)3" 4361.609100 / 1.67212416E+5 / 0.0
+     PVAL "TH(OH)4" 4344.180300 / 1.30211370E+5 / 0.0
+     PVAL ND 4459.141600 / 2.08624036E+5 / 0.0
+     PVAL CE2FE14B 4220.530700 / 89231.21644 / 0.0
+     PVAL ND2FE14B 4219.191500 / 89137.47803 / 0.0
+     PVAL "LA(OH)3" 4361.802700 / 1.67876221E+5 / 0.0
+     PVAL CEO2 4364.652300 / 1.78777790E+5 / 0.0
+     PVAL NDF3 3372.993870 / 1.08177558E+5 / 0.0
+     PROP-LIST VLSTD
+     PVAL NAOH 20.85950000
+     PVAL CA 5.184090000
+     PVAL C 5.184090000
+     PROP-LIST VLSTD / RKTZRA
+     PVAL CU 298.9063450 / .2918596200
+     PVAL "AL(OH)3" 298.9063450 / .2918596200
+     PVAL B 298.9063450 / .2918596200
+     PVAL CAO 866.9275910 / .2917660970
+     PVAL CACL2 46.16590000 / .2917665460
+
+ CHANGES WERE MADE TO PROP-DATA    KLDIP-1  11/23/2026   21:08:48:99 
+ PROP-DATA KLDIP-1
+     IN-UNITS MET PRESSURE=BAR TEMPERATURE=C DELTA-T=C PDROP=BAR  &
+         INVERSE-PRES='1/BAR' SHORT-LENGTH=MM
+     PROP-LIST KLDIP
+     PVAL NDPO4 -1.321665741 1.65722786E-3 -7.2915969E-7  &
+         1.4086070E-10 -1.023965E-14 3000.000000 4307.647220
+     PVAL CEPO4 -1.331064764 1.66908201E-3 -7.3433636E-7  &
+         1.4185097E-10 -1.031095E-14 3000.000000 4308.299830
+     PVAL LAPO4 -1.333879332 1.67263122E-3 -7.3588633E-7  &
+         1.4214748E-10 -1.033230E-14 3000.000000 4308.491490
+     PVAL "ND(OH)3" -1.438219285 1.80416695E-3 -7.9336012E-7  &
+         1.5315022E-10 -1.112504E-14 3000.000000 4314.608900
+     PVAL "CE(OH)3" -1.451330908 1.82069066E-3 -8.0058357E-7  &
+         1.5453396E-10 -1.122481E-14 3000.000000 4315.261510
+     PVAL "TH(OH)4" -1.208277740 1.51416120E-3 -6.6673888E-7  &
+         1.2893374E-10 -9.381962E-15 3000.000000 4298.007000
+     PVAL ND -1.653691366 2.03177808E-3 -8.7444177E-7  &
+         1.6519091E-10 -1.174311E-14 3063.850000 4411.818680
+     PVAL CE2FE14B -.8745818119 1.08993250E-3 -4.8491148E-7  &
+         9.5003495E-11 -7.001353E-15 3000.000000 4175.593890
+     PVAL ND2FE14B -.8742928900 1.08952698E-3 -4.8478645E-7  &
+         9.4992471E-11 -7.001507E-15 3000.000000 4174.268080
+     PVAL CU -5.462294986 .0187941277 -2.1642256E-5  &
+         1.08651467E-8 -2.054687E-12 1126.850000 1706.850000
+     PVAL B -13.24361087 .0455673147 -5.2472746E-5 2.63430985E-8  &
+         -4.981693E-12 1126.850000 1706.850000
+     PVAL CAO -.6218197112 7.78300188E-4 -2.8775749E-7  &
+         4.5627261E-11 -2.727830E-15 3396.850000 5686.650000
+     PVAL CACL2 -.3512926513 8.06724203E-4 -5.2067937E-7  &
+         1.4337490E-10 -1.489304E-14 1935.450000 3310.650000
+     PVAL "LA(OH)3" -1.455274814 1.82565970E-3 -8.0275579E-7  &
+         1.5495008E-10 -1.125481E-14 3000.000000 4315.453170
+     PVAL CEO2 -1.518261193 1.90502404E-3 -8.3746045E-7  &
+         1.6160064E-10 -1.173446E-14 3000.000000 4318.274280
+     PVAL NDF3 -1.276698611 2.09665410E-3 -1.1992043E-6  &
+         3.0079494E-10 -2.839597E-14 2300.000000 3336.532430
+
+ BLOCK        B2       IS NEW 11/23/2026   21:08:48:99 
+ BLOCK B2 RGIBBS
+     PARAM TEMP=1100. PRES=1.013 MAXIT=50
+
+ FLOWSHEET    IS  NEW 11/23/2026   21:08:48:99 
+ FLOWSHEET
+     BLOCK DIGEST-1 IN=MONAZ-IN NAOH-SOL OUT=DIG-SLR
+     BLOCK NEUT-TH IN=DIG-SLR HCL-NEUT OUT=NEUT-SLR
+     BLOCK WASH-1 IN=NEUT-SLR OUT=TH-TSP-W RE-CAKE
+     BLOCK SX-SPLIT IN=RE-CAKE OUT=CE-LA-BP NDCE-OH
+     BLOCK CALC-1 IN=NDCE-OH OUT=CALC-STR
+     BLOCK CALC-SEP IN=CALC-STR OUT=CALC-VAP PRIM-OX
+     BLOCK SLUD-PR IN=SCRAP-IN NAOH-SCR OUT=SCR-SLR
+     BLOCK SLUD-SP IN=SCR-SLR OUT=SCRAP-OX S5
+     BLOCK OX-BLEND IN=SCRAP-OX PRIM-OX OUT=HYB-OX
+     BLOCK B4 IN=HYB-OX OUT=TO-MSEFL TO-MSECL TO-RD
+     BLOCK MSE-FL IN=TO-MSEFL OUT=S1
+     BLOCK MSE-CL IN=TO-MSECL OUT=S2
+     BLOCK FLSEP IN=S1 OUT=GHG-FL ND-MSEFL
+     BLOCK CL-SEP IN=S2 OUT=CL2-REC ND-MSECL
+     BLOCK B3 IN=TO-RD FEFEED BFEED OUT=MIXEDRAW
+     BLOCK HEAT-101 IN=MIXEDRAW OUT=HOTFEED
+     BLOCK B2 IN=HOTFEED OUT=S3
+
+ PDF updated                                                                      TIME =    286.92
+ THIS COPY OF ASPEN PLUS LICENSED TO                                 
+
+      BECAUSE THIS IS AN EDIT RUN THE FOLLOWING LINES ARE SKIPPED
+        LINE     4
+        LINE     5
+        LINE     6
+        LINE     7
+        LINE     8
+        LINE     9
+        LINE    10
+        LINE    11
+        LINE    12
+        LINE    13
+        LINE    14
+        LINE    15
+        LINE    16
+        LINE    17
+        LINE    18
+        LINE    19
+        LINE    20
+        LINE    21
+        LINE    22
+        LINE    23
+        LINE    24
+        LINE    25
+        LINE    26
+        LINE    27
+        LINE    28
+        LINE    29
+        LINE    30
+        LINE    31
+        LINE    32
+        LINE    33
+        LINE    34
+        LINE    35
+        LINE    36
+        LINE    37
+        LINE    38
+        LINE    39
+        LINE    40
+        LINE    41
+        LINE    42
+        LINE    43
+        LINE    44
+        LINE    45
+        LINE    46
+        LINE    47
+        LINE    48
+        LINE    49
+        LINE    50
+        LINE    51
+        LINE    52
+        LINE    53
+        LINE    54
+        LINE    55
+        LINE    56
+        LINE    57
+        LINE    58
+        LINE    59
+        LINE    60
+        LINE    61
+        LINE    62
+        LINE    63
+        LINE    64
+        LINE    65
+
+      TOTAL OF  62 LINES SKIPPED DUE TO RUN CLASS
+
+
+  **  ERROR WHILE CHECKING INPUT SPECIFICATIONS                                 
+      BLOCK NAME: B2    MODEL NAME: RGIBBS                     (ATMMAT.1)       
+      THE MOLECULAR FORMULA (PROPERTY NATOM) IS MISSING                         
+      FOR PRODUCT "NDPO4". EITHER                                               
+        1. ENTER THE FORMULA IN A PROPERTIES.MOLEC-STRUCT.FORMULA FORM, OR      
+        2. ENTER THE FORMULAS FOR ALL FEED AND PRODUCT COMPONENTS IN THE        
+           ATOM FORM FOR THE BLOCK, OR                                          
+        3. ENTER THE PRODUCTS FORM WITHOUT THIS COMPONENT.                      
+
+  **  ERROR WHILE CHECKING INPUT SPECIFICATIONS                                 
+      BLOCK NAME: B2    MODEL NAME: RGIBBS                     (ATMMAT.1)       
+      THE MOLECULAR FORMULA (PROPERTY NATOM) IS MISSING                         
+      FOR PRODUCT "CEPO4". EITHER                                               
+        1. ENTER THE FORMULA IN A PROPERTIES.MOLEC-STRUCT.FORMULA FORM, OR      
+        2. ENTER THE FORMULAS FOR ALL FEED AND PRODUCT COMPONENTS IN THE        
+           ATOM FORM FOR THE BLOCK, OR                                          
+        3. ENTER THE PRODUCTS FORM WITHOUT THIS COMPONENT.                      
+
+  **  ERROR WHILE CHECKING INPUT SPECIFICATIONS                                 
+      BLOCK NAME: B2    MODEL NAME: RGIBBS                     (ATMMAT.1)       
+      THE MOLECULAR FORMULA (PROPERTY NATOM) IS MISSING                         
+      FOR PRODUCT "LAPO4". EITHER                                               
+        1. ENTER THE FORMULA IN A PROPERTIES.MOLEC-STRUCT.FORMULA FORM, OR      
+        2. ENTER THE FORMULAS FOR ALL FEED AND PRODUCT COMPONENTS IN THE        
+           ATOM FORM FOR THE BLOCK, OR                                          
+        3. ENTER THE PRODUCTS FORM WITHOUT THIS COMPONENT.                      
+
+  **  ERROR WHILE CHECKING INPUT SPECIFICATIONS                                 
+      BLOCK NAME: B2    MODEL NAME: RGIBBS                     (ATMMAT.1)       
+      THE MOLECULAR FORMULA (PROPERTY NATOM) IS MISSING                         
+      FOR PRODUCT "ND(OH)3". EITHER                                             
+        1. ENTER THE FORMULA IN A PROPERTIES.MOLEC-STRUCT.FORMULA FORM, OR      
+        2. ENTER THE FORMULAS FOR ALL FEED AND PRODUCT COMPONENTS IN THE        
+           ATOM FORM FOR THE BLOCK, OR                                          
+        3. ENTER THE PRODUCTS FORM WITHOUT THIS COMPONENT.                      
+
+  **  ERROR WHILE CHECKING INPUT SPECIFICATIONS                                 
+      BLOCK NAME: B2    MODEL NAME: RGIBBS                     (ATMMAT.1)       
+      THE MOLECULAR FORMULA (PROPERTY NATOM) IS MISSING                         
+      FOR PRODUCT "CE(OH)3". EITHER                                             
+        1. ENTER THE FORMULA IN A PROPERTIES.MOLEC-STRUCT.FORMULA FORM, OR      
+        2. ENTER THE FORMULAS FOR ALL FEED AND PRODUCT COMPONENTS IN THE        
+           ATOM FORM FOR THE BLOCK, OR                                          
+        3. ENTER THE PRODUCTS FORM WITHOUT THIS COMPONENT.                      
+
+  **  ERROR WHILE CHECKING INPUT SPECIFICATIONS                                 
+      BLOCK NAME: B2    MODEL NAME: RGIBBS                     (ATMMAT.1)       
+      THE MOLECULAR FORMULA (PROPERTY NATOM) IS MISSING                         
+      FOR PRODUCT "TH(OH)4". EITHER                                             
+        1. ENTER THE FORMULA IN A PROPERTIES.MOLEC-STRUCT.FORMULA FORM, OR      
+        2. ENTER THE FORMULAS FOR ALL FEED AND PRODUCT COMPONENTS IN THE        
+           ATOM FORM FOR THE BLOCK, OR                                          
+        3. ENTER THE PRODUCTS FORM WITHOUT THIS COMPONENT.                      
+
+  **  ERROR WHILE CHECKING INPUT SPECIFICATIONS                                 
+      BLOCK NAME: B2    MODEL NAME: RGIBBS                     (ATMMAT.1)       
+      THE MOLECULAR FORMULA (PROPERTY NATOM) IS MISSING                         
+      FOR PRODUCT "CE2FE14B". EITHER                                            
+        1. ENTER THE FORMULA IN A PROPERTIES.MOLEC-STRUCT.FORMULA FORM, OR      
+        2. ENTER THE FORMULAS FOR ALL FEED AND PRODUCT COMPONENTS IN THE        
+           ATOM FORM FOR THE BLOCK, OR                                          
+        3. ENTER THE PRODUCTS FORM WITHOUT THIS COMPONENT.                      
+
+  **  ERROR WHILE CHECKING INPUT SPECIFICATIONS                                 
+      BLOCK NAME: B2    MODEL NAME: RGIBBS                     (ATMMAT.1)       
+      THE MOLECULAR FORMULA (PROPERTY NATOM) IS MISSING                         
+      FOR PRODUCT "ND2FE14B". EITHER                                            
+        1. ENTER THE FORMULA IN A PROPERTIES.MOLEC-STRUCT.FORMULA FORM, OR      
+        2. ENTER THE FORMULAS FOR ALL FEED AND PRODUCT COMPONENTS IN THE        
+           ATOM FORM FOR THE BLOCK, OR                                          
+        3. ENTER THE PRODUCTS FORM WITHOUT THIS COMPONENT.                      
+
+  **  ERROR WHILE CHECKING INPUT SPECIFICATIONS                                 
+      BLOCK NAME: B2    MODEL NAME: RGIBBS                     (ATMMAT.1)       
+      THE MOLECULAR FORMULA (PROPERTY NATOM) IS MISSING                         
+      FOR PRODUCT "LA(OH)3". EITHER                                             
+        1. ENTER THE FORMULA IN A PROPERTIES.MOLEC-STRUCT.FORMULA FORM, OR      
+        2. ENTER THE FORMULAS FOR ALL FEED AND PRODUCT COMPONENTS IN THE        
+           ATOM FORM FOR THE BLOCK, OR                                          
+        3. ENTER THE PRODUCTS FORM WITHOUT THIS COMPONENT.                      
+
+  *   WARNING WHILE CHECKING INPUT SPECIFICATIONS                               
+      BLOCK NAME: B2    MODEL NAME: RGIBBS                     (DGCHK1.1)       
+      PHYSICAL PROPERTY PARAMETER DGSFRM   IS MISSING                           
+      FOR THE FOLLOWING COMPONENTS:                                             
+          NDCL3                                                                 
+      ABSENCE OF THIS PARAMETER WILL RESULT IN                                  
+      INCORRECT CHEMICAL EQUILIBRIUM CALCULATIONS.                              
+
+
+*** INPUT SPECIFICATION MESSAGES ***
+
+ THE FOLLOWING PARAGRAPH(S) WERE DELETED:
+
+ DELETE
+   BLOCK        "B1      "
+
+ CHANGES WERE MADE TO PROP-DATA    PCES-1   11/23/2026   21:10:59:09 
+ PROP-DATA PCES-1
+     IN-UNITS MET PRESSURE=BAR TEMPERATURE=C DELTA-T=C PDROP=BAR  &
+         INVERSE-PRES='1/BAR' SHORT-LENGTH=MM
+     PROP-LIST TC / DHVLB / VLSTD
+     PVAL NDPO4 4353.917900 / 1.46499522E+5 / 0.0
+     PVAL CEPO4 4354.577100 / 1.47926803E+5 / 0.0
+     PVAL LAPO4 4354.770700 / 1.48356066E+5 / 0.0
+     PVAL "ND(OH)3" 4360.949900 / 1.65016671E+5 / 0.0
+     PVAL "CE(OH)3" 4361.609100 / 1.67212416E+5 / 0.0
+     PVAL "TH(OH)4" 4344.180300 / 1.30211370E+5 / 0.0
+     PVAL ND 4459.141600 / 2.08624036E+5 / 0.0
+     PVAL CE2FE14B 4220.530700 / 89231.21644 / 0.0
+     PVAL ND2FE14B 4219.191500 / 89137.47803 / 0.0
+     PVAL "LA(OH)3" 4361.802700 / 1.67876221E+5 / 0.0
+     PVAL CEO2 4364.652300 / 1.78777790E+5 / 0.0
+     PVAL NDF3 3372.993870 / 1.08177558E+5 / 0.0
+     PROP-LIST VLSTD
+     PVAL NAOH 20.85950000
+     PVAL CA 5.184090000
+     PVAL C 5.184090000
+     PROP-LIST VLSTD / RKTZRA
+     PVAL CU 298.9063450 / .2918596200
+     PVAL "AL(OH)3" 298.9063450 / .2918596200
+     PVAL B 298.9063450 / .2918596200
+     PVAL CAO 866.9275910 / .2917660970
+     PVAL CACL2 46.16590000 / .2917665460
+
+ CHANGES WERE MADE TO PROP-DATA    KLDIP-1  11/23/2026   21:10:59:09 
+ PROP-DATA KLDIP-1
+     IN-UNITS MET PRESSURE=BAR TEMPERATURE=C DELTA-T=C PDROP=BAR  &
+         INVERSE-PRES='1/BAR' SHORT-LENGTH=MM
+     PROP-LIST KLDIP
+     PVAL NDPO4 -1.321665741 1.65722786E-3 -7.2915969E-7  &
+         1.4086070E-10 -1.023965E-14 3000.000000 4307.647220
+     PVAL CEPO4 -1.331064764 1.66908201E-3 -7.3433636E-7  &
+         1.4185097E-10 -1.031095E-14 3000.000000 4308.299830
+     PVAL LAPO4 -1.333879332 1.67263122E-3 -7.3588633E-7  &
+         1.4214748E-10 -1.033230E-14 3000.000000 4308.491490
+     PVAL "ND(OH)3" -1.438219285 1.80416695E-3 -7.9336012E-7  &
+         1.5315022E-10 -1.112504E-14 3000.000000 4314.608900
+     PVAL "CE(OH)3" -1.451330908 1.82069066E-3 -8.0058357E-7  &
+         1.5453396E-10 -1.122481E-14 3000.000000 4315.261510
+     PVAL "TH(OH)4" -1.208277740 1.51416120E-3 -6.6673888E-7  &
+         1.2893374E-10 -9.381962E-15 3000.000000 4298.007000
+     PVAL ND -1.653691366 2.03177808E-3 -8.7444177E-7  &
+         1.6519091E-10 -1.174311E-14 3063.850000 4411.818680
+     PVAL CE2FE14B -.8745818119 1.08993250E-3 -4.8491148E-7  &
+         9.5003495E-11 -7.001353E-15 3000.000000 4175.593890
+     PVAL ND2FE14B -.8742928900 1.08952698E-3 -4.8478645E-7  &
+         9.4992471E-11 -7.001507E-15 3000.000000 4174.268080
+     PVAL CU -5.462294986 .0187941277 -2.1642256E-5  &
+         1.08651467E-8 -2.054687E-12 1126.850000 1706.850000
+     PVAL B -13.24361087 .0455673147 -5.2472746E-5 2.63430985E-8  &
+         -4.981693E-12 1126.850000 1706.850000
+     PVAL CAO -.6218197112 7.78300188E-4 -2.8775749E-7  &
+         4.5627261E-11 -2.727830E-15 3396.850000 5686.650000
+     PVAL CACL2 -.3512926513 8.06724203E-4 -5.2067937E-7  &
+         1.4337490E-10 -1.489304E-14 1935.450000 3310.650000
+     PVAL "LA(OH)3" -1.455274814 1.82565970E-3 -8.0275579E-7  &
+         1.5495008E-10 -1.125481E-14 3000.000000 4315.453170
+     PVAL CEO2 -1.518261193 1.90502404E-3 -8.3746045E-7  &
+         1.6160064E-10 -1.173446E-14 3000.000000 4318.274280
+     PVAL NDF3 -1.276698611 2.09665410E-3 -1.1992043E-6  &
+         3.0079494E-10 -2.839597E-14 2300.000000 3336.532430
+
+ BLOCK        B2       IS NEW 11/23/2026   21:10:59:09 
+ BLOCK B2 RGIBBS
+     PARAM TEMP=1100. PRES=1.013 CHEMEQ=YES NREAC=1 MAXIT=50
+     STOIC 1 ND2O3 -1. / FE -14. / B -1. / CA -3. /  &
+         ND2FE14B 1. / CAO 3.
+     TAPP-SPEC 1 1100.
+
+ FLOWSHEET    IS  NEW 11/23/2026   21:10:59:09 
+ FLOWSHEET
+     BLOCK DIGEST-1 IN=MONAZ-IN NAOH-SOL OUT=DIG-SLR
+     BLOCK NEUT-TH IN=DIG-SLR HCL-NEUT OUT=NEUT-SLR
+     BLOCK WASH-1 IN=NEUT-SLR OUT=TH-TSP-W RE-CAKE
+     BLOCK SX-SPLIT IN=RE-CAKE OUT=CE-LA-BP NDCE-OH
+     BLOCK CALC-1 IN=NDCE-OH OUT=CALC-STR
+     BLOCK CALC-SEP IN=CALC-STR OUT=CALC-VAP PRIM-OX
+     BLOCK SLUD-PR IN=SCRAP-IN NAOH-SCR OUT=SCR-SLR
+     BLOCK SLUD-SP IN=SCR-SLR OUT=SCRAP-OX S5
+     BLOCK OX-BLEND IN=SCRAP-OX PRIM-OX OUT=HYB-OX
+     BLOCK B4 IN=HYB-OX OUT=TO-MSEFL TO-MSECL TO-RD
+     BLOCK MSE-FL IN=TO-MSEFL OUT=S1
+     BLOCK MSE-CL IN=TO-MSECL OUT=S2
+     BLOCK FLSEP IN=S1 OUT=GHG-FL ND-MSEFL
+     BLOCK CL-SEP IN=S2 OUT=CL2-REC ND-MSECL
+     BLOCK B3 IN=TO-RD FEFEED BFEED OUT=MIXEDRAW
+     BLOCK HEAT-101 IN=MIXEDRAW OUT=HOTFEED
+     BLOCK B2 IN=HOTFEED OUT=S3
+
+ PDF updated                                                                      TIME =    417.42
+ THIS COPY OF ASPEN PLUS LICENSED TO                                 
+
+      BECAUSE THIS IS AN EDIT RUN THE FOLLOWING LINES ARE SKIPPED
+        LINE     4
+        LINE     5
+        LINE     6
+        LINE     7
+        LINE     8
+        LINE     9
+        LINE    10
+        LINE    11
+        LINE    12
+        LINE    13
+        LINE    14
+        LINE    15
+        LINE    16
+        LINE    17
+        LINE    18
+        LINE    19
+        LINE    20
+        LINE    21
+        LINE    22
+        LINE    23
+        LINE    24
+        LINE    25
+        LINE    26
+        LINE    27
+        LINE    28
+        LINE    29
+        LINE    30
+        LINE    31
+        LINE    32
+        LINE    33
+        LINE    34
+        LINE    35
+        LINE    36
+        LINE    37
+        LINE    38
+        LINE    39
+        LINE    40
+        LINE    41
+        LINE    42
+        LINE    43
+        LINE    44
+        LINE    45
+        LINE    46
+        LINE    47
+        LINE    48
+        LINE    49
+        LINE    50
+        LINE    51
+        LINE    52
+        LINE    53
+        LINE    54
+        LINE    55
+        LINE    56
+        LINE    57
+        LINE    58
+        LINE    59
+        LINE    60
+        LINE    61
+        LINE    62
+        LINE    63
+        LINE    64
+        LINE    65
+
+      TOTAL OF  62 LINES SKIPPED DUE TO RUN CLASS
+
+
+  **  ERROR WHILE CHECKING INPUT SPECIFICATIONS                                 
+      BLOCK NAME: B2    MODEL NAME: RGIBBS                     (ATMMAT.1)       
+      THE MOLECULAR FORMULA (PROPERTY NATOM) IS MISSING                         
+      FOR PRODUCT "NDPO4". EITHER                                               
+        1. ENTER THE FORMULA IN A PROPERTIES.MOLEC-STRUCT.FORMULA FORM, OR      
+        2. ENTER THE FORMULAS FOR ALL FEED AND PRODUCT COMPONENTS IN THE        
+           ATOM FORM FOR THE BLOCK, OR                                          
+        3. ENTER THE PRODUCTS FORM WITHOUT THIS COMPONENT.                      
+
+  **  ERROR WHILE CHECKING INPUT SPECIFICATIONS                                 
+      BLOCK NAME: B2    MODEL NAME: RGIBBS                     (ATMMAT.1)       
+      THE MOLECULAR FORMULA (PROPERTY NATOM) IS MISSING                         
+      FOR PRODUCT "CEPO4". EITHER                                               
+        1. ENTER THE FORMULA IN A PROPERTIES.MOLEC-STRUCT.FORMULA FORM, OR      
+        2. ENTER THE FORMULAS FOR ALL FEED AND PRODUCT COMPONENTS IN THE        
+           ATOM FORM FOR THE BLOCK, OR                                          
+        3. ENTER THE PRODUCTS FORM WITHOUT THIS COMPONENT.                      
+
+  **  ERROR WHILE CHECKING INPUT SPECIFICATIONS                                 
+      BLOCK NAME: B2    MODEL NAME: RGIBBS                     (ATMMAT.1)       
+      THE MOLECULAR FORMULA (PROPERTY NATOM) IS MISSING                         
+      FOR PRODUCT "LAPO4". EITHER                                               
+        1. ENTER THE FORMULA IN A PROPERTIES.MOLEC-STRUCT.FORMULA FORM, OR      
+        2. ENTER THE FORMULAS FOR ALL FEED AND PRODUCT COMPONENTS IN THE        
+           ATOM FORM FOR THE BLOCK, OR                                          
+        3. ENTER THE PRODUCTS FORM WITHOUT THIS COMPONENT.                      
+
+  **  ERROR WHILE CHECKING INPUT SPECIFICATIONS                                 
+      BLOCK NAME: B2    MODEL NAME: RGIBBS                     (ATMMAT.1)       
+      THE MOLECULAR FORMULA (PROPERTY NATOM) IS MISSING                         
+      FOR PRODUCT "ND(OH)3". EITHER                                             
+        1. ENTER THE FORMULA IN A PROPERTIES.MOLEC-STRUCT.FORMULA FORM, OR      
+        2. ENTER THE FORMULAS FOR ALL FEED AND PRODUCT COMPONENTS IN THE        
+           ATOM FORM FOR THE BLOCK, OR                                          
+        3. ENTER THE PRODUCTS FORM WITHOUT THIS COMPONENT.                      
+
+  **  ERROR WHILE CHECKING INPUT SPECIFICATIONS                                 
+      BLOCK NAME: B2    MODEL NAME: RGIBBS                     (ATMMAT.1)       
+      THE MOLECULAR FORMULA (PROPERTY NATOM) IS MISSING                         
+      FOR PRODUCT "CE(OH)3". EITHER                                             
+        1. ENTER THE FORMULA IN A PROPERTIES.MOLEC-STRUCT.FORMULA FORM, OR      
+        2. ENTER THE FORMULAS FOR ALL FEED AND PRODUCT COMPONENTS IN THE        
+           ATOM FORM FOR THE BLOCK, OR                                          
+        3. ENTER THE PRODUCTS FORM WITHOUT THIS COMPONENT.                      
+
+  **  ERROR WHILE CHECKING INPUT SPECIFICATIONS                                 
+      BLOCK NAME: B2    MODEL NAME: RGIBBS                     (ATMMAT.1)       
+      THE MOLECULAR FORMULA (PROPERTY NATOM) IS MISSING                         
+      FOR PRODUCT "TH(OH)4". EITHER                                             
+        1. ENTER THE FORMULA IN A PROPERTIES.MOLEC-STRUCT.FORMULA FORM, OR      
+        2. ENTER THE FORMULAS FOR ALL FEED AND PRODUCT COMPONENTS IN THE        
+           ATOM FORM FOR THE BLOCK, OR                                          
+        3. ENTER THE PRODUCTS FORM WITHOUT THIS COMPONENT.                      
+
+  **  ERROR WHILE CHECKING INPUT SPECIFICATIONS                                 
+      BLOCK NAME: B2    MODEL NAME: RGIBBS                     (ATMMAT.1)       
+      THE MOLECULAR FORMULA (PROPERTY NATOM) IS MISSING                         
+      FOR PRODUCT "CE2FE14B". EITHER                                            
+        1. ENTER THE FORMULA IN A PROPERTIES.MOLEC-STRUCT.FORMULA FORM, OR      
+        2. ENTER THE FORMULAS FOR ALL FEED AND PRODUCT COMPONENTS IN THE        
+           ATOM FORM FOR THE BLOCK, OR                                          
+        3. ENTER THE PRODUCTS FORM WITHOUT THIS COMPONENT.                      
+
+  **  ERROR WHILE CHECKING INPUT SPECIFICATIONS                                 
+      BLOCK NAME: B2    MODEL NAME: RGIBBS                     (ATMMAT.1)       
+      THE MOLECULAR FORMULA (PROPERTY NATOM) IS MISSING                         
+      FOR PRODUCT "ND2FE14B". EITHER                                            
+        1. ENTER THE FORMULA IN A PROPERTIES.MOLEC-STRUCT.FORMULA FORM, OR      
+        2. ENTER THE FORMULAS FOR ALL FEED AND PRODUCT COMPONENTS IN THE        
+           ATOM FORM FOR THE BLOCK, OR                                          
+        3. ENTER THE PRODUCTS FORM WITHOUT THIS COMPONENT.                      
+
+  **  ERROR WHILE CHECKING INPUT SPECIFICATIONS                                 
+      BLOCK NAME: B2    MODEL NAME: RGIBBS                     (ATMMAT.1)       
+      THE MOLECULAR FORMULA (PROPERTY NATOM) IS MISSING                         
+      FOR PRODUCT "LA(OH)3". EITHER                                             
+        1. ENTER THE FORMULA IN A PROPERTIES.MOLEC-STRUCT.FORMULA FORM, OR      
+        2. ENTER THE FORMULAS FOR ALL FEED AND PRODUCT COMPONENTS IN THE        
+           ATOM FORM FOR THE BLOCK, OR                                          
+        3. ENTER THE PRODUCTS FORM WITHOUT THIS COMPONENT.                      
+
+  **  ERROR WHILE CHECKING INPUT SPECIFICATIONS                                 
+      BLOCK NAME: B2    MODEL NAME: RGIBBS                     (ZURE06.27)      
+      REACTION NUMBER "1" DOES NOT SATISFY MASS BALANCE.                        
+      THE ABSOLUTE ERROR IS   84.310                                            
+      CHECK STOICHIOMETRY/MOLECULAR WEIGHTS.                                    
+
+  *   WARNING WHILE CHECKING INPUT SPECIFICATIONS                               
+      BLOCK NAME: B2    MODEL NAME: RGIBBS                     (DGCHK1.1)       
+      PHYSICAL PROPERTY PARAMETER DGSFRM   IS MISSING                           
+      FOR THE FOLLOWING COMPONENTS:                                             
+          NDCL3                                                                 
+      ABSENCE OF THIS PARAMETER WILL RESULT IN                                  
+      INCORRECT CHEMICAL EQUILIBRIUM CALCULATIONS.                              
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+
+
+*** INPUT SPECIFICATION MESSAGES ***
+
+ THE FOLLOWING PARAGRAPH(S) WERE DELETED:
+
+ DELETE
+   BLOCK        "B1      "
+
+ CHANGES WERE MADE TO PROP-DATA    PCES-1   11/23/2026   21:13:14:99 
+ PROP-DATA PCES-1
+     IN-UNITS MET PRESSURE=BAR TEMPERATURE=C DELTA-T=C PDROP=BAR  &
+         INVERSE-PRES='1/BAR' SHORT-LENGTH=MM
+     PROP-LIST TC / DHVLB / VLSTD
+     PVAL NDPO4 4353.917900 / 1.46499522E+5 / 0.0
+     PVAL CEPO4 4354.577100 / 1.47926803E+5 / 0.0
+     PVAL LAPO4 4354.770700 / 1.48356066E+5 / 0.0
+     PVAL "ND(OH)3" 4360.949900 / 1.65016671E+5 / 0.0
+     PVAL "CE(OH)3" 4361.609100 / 1.67212416E+5 / 0.0
+     PVAL "TH(OH)4" 4344.180300 / 1.30211370E+5 / 0.0
+     PVAL ND 4459.141600 / 2.08624036E+5 / 0.0
+     PVAL CE2FE14B 4220.530700 / 89231.21644 / 0.0
+     PVAL ND2FE14B 4219.191500 / 89137.47803 / 0.0
+     PVAL "LA(OH)3" 4361.802700 / 1.67876221E+5 / 0.0
+     PVAL CEO2 4364.652300 / 1.78777790E+5 / 0.0
+     PVAL NDF3 3372.993870 / 1.08177558E+5 / 0.0
+     PROP-LIST VLSTD
+     PVAL NAOH 20.85950000
+     PVAL CA 5.184090000
+     PVAL C 5.184090000
+     PROP-LIST VLSTD / RKTZRA
+     PVAL CU 298.9063450 / .2918596200
+     PVAL "AL(OH)3" 298.9063450 / .2918596200
+     PVAL B 298.9063450 / .2918596200
+     PVAL CAO 866.9275910 / .2917660970
+     PVAL CACL2 46.16590000 / .2917665460
+
+ CHANGES WERE MADE TO PROP-DATA    KLDIP-1  11/23/2026   21:13:14:99 
+ PROP-DATA KLDIP-1
+     IN-UNITS MET PRESSURE=BAR TEMPERATURE=C DELTA-T=C PDROP=BAR  &
+         INVERSE-PRES='1/BAR' SHORT-LENGTH=MM
+     PROP-LIST KLDIP
+     PVAL NDPO4 -1.321665741 1.65722786E-3 -7.2915969E-7  &
+         1.4086070E-10 -1.023965E-14 3000.000000 4307.647220
+     PVAL CEPO4 -1.331064764 1.66908201E-3 -7.3433636E-7  &
+         1.4185097E-10 -1.031095E-14 3000.000000 4308.299830
+     PVAL LAPO4 -1.333879332 1.67263122E-3 -7.3588633E-7  &
+         1.4214748E-10 -1.033230E-14 3000.000000 4308.491490
+     PVAL "ND(OH)3" -1.438219285 1.80416695E-3 -7.9336012E-7  &
+         1.5315022E-10 -1.112504E-14 3000.000000 4314.608900
+     PVAL "CE(OH)3" -1.451330908 1.82069066E-3 -8.0058357E-7  &
+         1.5453396E-10 -1.122481E-14 3000.000000 4315.261510
+     PVAL "TH(OH)4" -1.208277740 1.51416120E-3 -6.6673888E-7  &
+         1.2893374E-10 -9.381962E-15 3000.000000 4298.007000
+     PVAL ND -1.653691366 2.03177808E-3 -8.7444177E-7  &
+         1.6519091E-10 -1.174311E-14 3063.850000 4411.818680
+     PVAL CE2FE14B -.8745818119 1.08993250E-3 -4.8491148E-7  &
+         9.5003495E-11 -7.001353E-15 3000.000000 4175.593890
+     PVAL ND2FE14B -.8742928900 1.08952698E-3 -4.8478645E-7  &
+         9.4992471E-11 -7.001507E-15 3000.000000 4174.268080
+     PVAL CU -5.462294986 .0187941277 -2.1642256E-5  &
+         1.08651467E-8 -2.054687E-12 1126.850000 1706.850000
+     PVAL B -13.24361087 .0455673147 -5.2472746E-5 2.63430985E-8  &
+         -4.981693E-12 1126.850000 1706.850000
+     PVAL CAO -.6218197112 7.78300188E-4 -2.8775749E-7  &
+         4.5627261E-11 -2.727830E-15 3396.850000 5686.650000
+     PVAL CACL2 -.3512926513 8.06724203E-4 -5.2067937E-7  &
+         1.4337490E-10 -1.489304E-14 1935.450000 3310.650000
+     PVAL "LA(OH)3" -1.455274814 1.82565970E-3 -8.0275579E-7  &
+         1.5495008E-10 -1.125481E-14 3000.000000 4315.453170
+     PVAL CEO2 -1.518261193 1.90502404E-3 -8.3746045E-7  &
+         1.6160064E-10 -1.173446E-14 3000.000000 4318.274280
+     PVAL NDF3 -1.276698611 2.09665410E-3 -1.1992043E-6  &
+         3.0079494E-10 -2.839597E-14 2300.000000 3336.532430
+
+ BLOCK        B8       IS NEW 11/23/2026   21:13:14:99 
+ BLOCK B8 RYIELD
+     PARAM TEMP=1100. PRES=1.013
+     MOLE-YIELD CISOLID ND2FE14B 1. / CE2FE14B 1. / CAO 7.
+
+ FLOWSHEET    IS  NEW 11/23/2026   21:13:14:99 
+ FLOWSHEET
+     BLOCK DIGEST-1 IN=MONAZ-IN NAOH-SOL OUT=DIG-SLR
+     BLOCK NEUT-TH IN=DIG-SLR HCL-NEUT OUT=NEUT-SLR
+     BLOCK WASH-1 IN=NEUT-SLR OUT=TH-TSP-W RE-CAKE
+     BLOCK SX-SPLIT IN=RE-CAKE OUT=CE-LA-BP NDCE-OH
+     BLOCK CALC-1 IN=NDCE-OH OUT=CALC-STR
+     BLOCK CALC-SEP IN=CALC-STR OUT=CALC-VAP PRIM-OX
+     BLOCK SLUD-PR IN=SCRAP-IN NAOH-SCR OUT=SCR-SLR
+     BLOCK SLUD-SP IN=SCR-SLR OUT=SCRAP-OX S5
+     BLOCK OX-BLEND IN=SCRAP-OX PRIM-OX OUT=HYB-OX
+     BLOCK B4 IN=HYB-OX OUT=TO-MSEFL TO-MSECL TO-RD
+     BLOCK MSE-FL IN=TO-MSEFL OUT=S1
+     BLOCK MSE-CL IN=TO-MSECL OUT=S2
+     BLOCK FLSEP IN=S1 OUT=GHG-FL ND-MSEFL
+     BLOCK CL-SEP IN=S2 OUT=CL2-REC ND-MSECL
+     BLOCK B3 IN=TO-RD FEFEED BFEED OUT=MIXEDRAW
+     BLOCK HEAT-101 IN=MIXEDRAW OUT=HOTFEED
+     BLOCK B8 IN=HOTFEED OUT=S3
+
+ PDF updated                                                                      TIME =    552.52
+ THIS COPY OF ASPEN PLUS LICENSED TO                                 
+
+      BECAUSE THIS IS AN EDIT RUN THE FOLLOWING LINES ARE SKIPPED
+        LINE     4
+        LINE     5
+        LINE     6
+        LINE     7
+        LINE     8
+        LINE     9
+        LINE    10
+        LINE    11
+        LINE    12
+        LINE    13
+        LINE    14
+        LINE    15
+        LINE    16
+        LINE    17
+        LINE    18
+        LINE    19
+        LINE    20
+        LINE    21
+        LINE    22
+        LINE    23
+        LINE    24
+        LINE    25
+        LINE    26
+        LINE    27
+        LINE    28
+        LINE    29
+        LINE    30
+        LINE    31
+        LINE    32
+        LINE    33
+        LINE    34
+        LINE    35
+        LINE    36
+        LINE    37
+        LINE    38
+        LINE    39
+        LINE    40
+        LINE    41
+        LINE    42
+        LINE    43
+        LINE    44
+        LINE    45
+        LINE    46
+        LINE    47
+        LINE    48
+        LINE    49
+        LINE    50
+        LINE    51
+        LINE    52
+        LINE    53
+        LINE    54
+        LINE    55
+        LINE    56
+        LINE    57
+        LINE    58
+        LINE    59
+        LINE    60
+        LINE    61
+        LINE    62
+        LINE    63
+        LINE    64
+        LINE    65
+
+      TOTAL OF  62 LINES SKIPPED DUE TO RUN CLASS
+
+ 
+ 
+ *** FLOWSHEET ANALYSIS MESSAGES ***
+
+ FLOWSHEET CONNECTIVITY BY STREAMS       
+
+   STREAM     SOURCE     DEST           STREAM     SOURCE     DEST
+   NAOH-SOL   ----       DIGEST-1       MONAZ-IN   ----       DIGEST-1
+   HCL-NEUT   ----       NEUT-TH        NAOH-SCR   ----       SLUD-PR 
+   SCRAP-IN   ----       SLUD-PR        BFEED      ----       B3      
+   FEFEED     ----       B3             DIG-SLR    DIGEST-1   NEUT-TH 
+   NEUT-SLR   NEUT-TH    WASH-1         TH-TSP-W   WASH-1     ----    
+   RE-CAKE    WASH-1     SX-SPLIT       CE-LA-BP   SX-SPLIT   ----    
+   NDCE-OH    SX-SPLIT   CALC-1         CALC-STR   CALC-1     CALC-SEP
+   CALC-VAP   CALC-SEP   ----           PRIM-OX    CALC-SEP   OX-BLEND
+   SCR-SLR    SLUD-PR    SLUD-SP        SCRAP-OX   SLUD-SP    OX-BLEND
+   S5         SLUD-SP    ----           HYB-OX     OX-BLEND   B4      
+   TO-MSEFL   B4         MSE-FL         TO-MSECL   B4         MSE-CL  
+   TO-RD      B4         B3             S1         MSE-FL     FLSEP   
+   S2         MSE-CL     CL-SEP         GHG-FL     FLSEP      ----    
+   ND-MSEFL   FLSEP      ----           CL2-REC    CL-SEP     ----    
+   ND-MSECL   CL-SEP     ----           MIXEDRAW   B3         HEAT-101
+   HOTFEED    HEAT-101   B8             S3         B8         ----    
+
+ FLOWSHEET CONNECTIVITY BY BLOCKS        
+
+   BLOCK        INLETS                         OUTLETS
+   DIGEST-1     MONAZ-IN NAOH-SOL              DIG-SLR                     
+   NEUT-TH      DIG-SLR HCL-NEUT               NEUT-SLR                    
+   WASH-1       NEUT-SLR                       TH-TSP-W RE-CAKE            
+   SX-SPLIT     RE-CAKE                        CE-LA-BP NDCE-OH            
+   CALC-1       NDCE-OH                        CALC-STR                    
+   CALC-SEP     CALC-STR                       CALC-VAP PRIM-OX            
+   SLUD-PR      SCRAP-IN NAOH-SCR              SCR-SLR                     
+   SLUD-SP      SCR-SLR                        SCRAP-OX S5                 
+   OX-BLEND     SCRAP-OX PRIM-OX               HYB-OX                      
+   B4           HYB-OX                         TO-MSEFL TO-MSECL TO-RD     
+   MSE-FL       TO-MSEFL                       S1                          
+   MSE-CL       TO-MSECL                       S2                          
+   FLSEP        S1                             GHG-FL ND-MSEFL             
+   CL-SEP       S2                             CL2-REC ND-MSECL            
+   B3           TO-RD FEFEED BFEED             MIXEDRAW                    
+   HEAT-101     MIXEDRAW                       HOTFEED                     
+   B8           HOTFEED                        S3                          
+
+      COMPUTATION ORDER FOR THE FLOWSHEET IS:
+      SLUD-PR SLUD-SP DIGEST-1 NEUT-TH WASH-1 SX-SPLIT CALC-1 CALC-SEP 
+      OX-BLEND B4 MSE-FL FLSEP MSE-CL CL-SEP B3 HEAT-101 B8 
+
+
+Calculations begin                                                              time    552.54
+
+
+      UOS BLOCK B8       MODEL: RYIELD                                            TIME =    552.54
+
+  *   WARNING WHILE EXECUTING UNIT OPERATIONS BLOCK: "B8" (MODEL: "RYIELD")     
+                                                               (URE01.2)        
+      SPECIFIED YIELDS HAVE BEEN NORMALIZED BY A FACTOR OF (2546.69)            
+      TO MAINTAIN AN OVERALL MATERIAL BALANCE.                                  
+      KODE =    2 T =  1373.15     P =  101300.     Q = 8.623232E+06 HCS = 1.212431E+08
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+
+
+*** INPUT SPECIFICATION MESSAGES ***
+
+ STREAM       ARPURGE  IS NEW 11/23/2026   21:15:20:99 
+ STREAM ARPURGE
+     SUBSTREAM MIXED TEMP=1100. PRES=1.013
+     MOLE-FLOW AR 10.
+
+ RENAME       IS  NEW 11/23/2026   21:15:20:99 
+ RENAME
+     STREAM "S4" "ARPURGE"
+
+ FLOWSHEET    IS  NEW 11/23/2026   21:15:20:99 
+ FLOWSHEET
+     BLOCK DIGEST-1 IN=MONAZ-IN NAOH-SOL OUT=DIG-SLR
+     BLOCK NEUT-TH IN=DIG-SLR HCL-NEUT OUT=NEUT-SLR
+     BLOCK WASH-1 IN=NEUT-SLR OUT=TH-TSP-W RE-CAKE
+     BLOCK SX-SPLIT IN=RE-CAKE OUT=CE-LA-BP NDCE-OH
+     BLOCK CALC-1 IN=NDCE-OH OUT=CALC-STR
+     BLOCK CALC-SEP IN=CALC-STR OUT=CALC-VAP PRIM-OX
+     BLOCK SLUD-PR IN=SCRAP-IN NAOH-SCR OUT=SCR-SLR
+     BLOCK SLUD-SP IN=SCR-SLR OUT=SCRAP-OX S5
+     BLOCK OX-BLEND IN=SCRAP-OX PRIM-OX OUT=HYB-OX
+     BLOCK B4 IN=HYB-OX OUT=TO-MSEFL TO-MSECL TO-RD
+     BLOCK MSE-FL IN=TO-MSEFL OUT=S1
+     BLOCK MSE-CL IN=TO-MSECL OUT=S2
+     BLOCK FLSEP IN=S1 OUT=GHG-FL ND-MSEFL
+     BLOCK CL-SEP IN=S2 OUT=CL2-REC ND-MSECL
+     BLOCK B3 IN=TO-RD FEFEED BFEED OUT=MIXEDRAW
+     BLOCK HEAT-101 IN=MIXEDRAW OUT=HOTFEED
+     BLOCK B8 IN=HOTFEED ARPURGE OUT=S3
+
+ PDF updated                                                                      TIME =    678.79
+ THIS COPY OF ASPEN PLUS LICENSED TO                                 
+ 
+ 
+ *** FLOWSHEET ANALYSIS MESSAGES ***
+
+ FLOWSHEET CONNECTIVITY BY STREAMS       
+
+   STREAM     SOURCE     DEST           STREAM     SOURCE     DEST
+   ARPURGE    ----       B8             NAOH-SOL   ----       DIGEST-1
+   MONAZ-IN   ----       DIGEST-1       HCL-NEUT   ----       NEUT-TH 
+   NAOH-SCR   ----       SLUD-PR        SCRAP-IN   ----       SLUD-PR 
+   BFEED      ----       B3             FEFEED     ----       B3      
+   DIG-SLR    DIGEST-1   NEUT-TH        NEUT-SLR   NEUT-TH    WASH-1  
+   TH-TSP-W   WASH-1     ----           RE-CAKE    WASH-1     SX-SPLIT
+   CE-LA-BP   SX-SPLIT   ----           NDCE-OH    SX-SPLIT   CALC-1  
+   CALC-STR   CALC-1     CALC-SEP       CALC-VAP   CALC-SEP   ----    
+   PRIM-OX    CALC-SEP   OX-BLEND       SCR-SLR    SLUD-PR    SLUD-SP 
+   SCRAP-OX   SLUD-SP    OX-BLEND       S5         SLUD-SP    ----    
+   HYB-OX     OX-BLEND   B4             TO-MSEFL   B4         MSE-FL  
+   TO-MSECL   B4         MSE-CL         TO-RD      B4         B3      
+   S1         MSE-FL     FLSEP          S2         MSE-CL     CL-SEP  
+   GHG-FL     FLSEP      ----           ND-MSEFL   FLSEP      ----    
+   CL2-REC    CL-SEP     ----           ND-MSECL   CL-SEP     ----    
+   MIXEDRAW   B3         HEAT-101       HOTFEED    HEAT-101   B8      
+   S3         B8         ----                                         
+
+ FLOWSHEET CONNECTIVITY BY BLOCKS        
+
+   BLOCK        INLETS                         OUTLETS
+   DIGEST-1     MONAZ-IN NAOH-SOL              DIG-SLR                     
+   NEUT-TH      DIG-SLR HCL-NEUT               NEUT-SLR                    
+   WASH-1       NEUT-SLR                       TH-TSP-W RE-CAKE            
+   SX-SPLIT     RE-CAKE                        CE-LA-BP NDCE-OH            
+   CALC-1       NDCE-OH                        CALC-STR                    
+   CALC-SEP     CALC-STR                       CALC-VAP PRIM-OX            
+   SLUD-PR      SCRAP-IN NAOH-SCR              SCR-SLR                     
+   SLUD-SP      SCR-SLR                        SCRAP-OX S5                 
+   OX-BLEND     SCRAP-OX PRIM-OX               HYB-OX                      
+   B4           HYB-OX                         TO-MSEFL TO-MSECL TO-RD     
+   MSE-FL       TO-MSEFL                       S1                          
+   MSE-CL       TO-MSECL                       S2                          
+   FLSEP        S1                             GHG-FL ND-MSEFL             
+   CL-SEP       S2                             CL2-REC ND-MSECL            
+   B3           TO-RD FEFEED BFEED             MIXEDRAW                    
+   HEAT-101     MIXEDRAW                       HOTFEED                     
+   B8           HOTFEED ARPURGE                S3                          
+
+      COMPUTATION ORDER FOR THE FLOWSHEET IS:
+      SLUD-PR SLUD-SP DIGEST-1 NEUT-TH WASH-1 SX-SPLIT CALC-1 CALC-SEP 
+      OX-BLEND B4 MSE-FL FLSEP MSE-CL CL-SEP B3 HEAT-101 B8 
+
+
+Calculations begin                                                              time    678.81
+
+
+      ENTHALPY CALCULATION FOR INLET STREAM ARPURGE OF BLOCK B8                   TIME =    678.81
+      SUBSTREAM MIXED   
+      KODE = 2  NTRIAL =   1  T =1373.1500  P =  101300.      V =  1.00000      Q =  0.00000    
+
+      UOS BLOCK B8       MODEL: RYIELD                                            TIME =    678.81
+
+  *   WARNING WHILE EXECUTING UNIT OPERATIONS BLOCK: "B8" (MODEL: "RYIELD")     
+                                                               (URE01.2)        
+      SPECIFIED YIELDS HAVE BEEN NORMALIZED BY A FACTOR OF (2546.69)            
+      TO MAINTAIN AN OVERALL MATERIAL BALANCE.                                  
+      KODE =    2 T =  1373.15     P =  101300.     Q = 8.608709E+06 HCS = 1.212431E+08
+<reset scope>
+<reset scope>
+<reset scope>
+<reset scope>
+
+
+*** INPUT SPECIFICATION MESSAGES ***
+
+ CHANGES WERE MADE TO BLOCK        B8       11/23/2026   21:16:58:99 
+ BLOCK B8 RYIELD
+     PARAM TEMP=1100. PRES=1.013
+     MOLE-YIELD CISOLID ND2FE14B 1. / CE2FE14B 1. / CAO 7. /  &
+         MIXED AR 10.
+
+ FLOWSHEET    IS GENERATED BECAUSE OF OTHER CHANGES 11/23/2026   21:16:58:99 
+ FLOWSHEET
+     BLOCK DIGEST-1 IN=MONAZ-IN NAOH-SOL OUT=DIG-SLR
+     BLOCK NEUT-TH IN=DIG-SLR HCL-NEUT OUT=NEUT-SLR
+     BLOCK WASH-1 IN=NEUT-SLR OUT=TH-TSP-W RE-CAKE
+     BLOCK SX-SPLIT IN=RE-CAKE OUT=CE-LA-BP NDCE-OH
+     BLOCK CALC-1 IN=NDCE-OH OUT=CALC-STR
+     BLOCK CALC-SEP IN=CALC-STR OUT=CALC-VAP PRIM-OX
+     BLOCK SLUD-PR IN=SCRAP-IN NAOH-SCR OUT=SCR-SLR
+     BLOCK SLUD-SP IN=SCR-SLR OUT=SCRAP-OX S5
+     BLOCK OX-BLEND IN=SCRAP-OX PRIM-OX OUT=HYB-OX
+     BLOCK B4 IN=HYB-OX OUT=TO-MSEFL TO-MSECL TO-RD
+     BLOCK MSE-FL IN=TO-MSEFL OUT=S1
+     BLOCK MSE-CL IN=TO-MSECL OUT=S2
+     BLOCK FLSEP IN=S1 OUT=GHG-FL ND-MSEFL
+     BLOCK CL-SEP IN=S2 OUT=CL2-REC ND-MSECL
+     BLOCK B3 IN=TO-RD FEFEED BFEED OUT=MIXEDRAW
+     BLOCK HEAT-101 IN=MIXEDRAW OUT=HOTFEED
+     BLOCK B8 IN=HOTFEED ARPURGE OUT=S3
+
+ PDF updated                                                                      TIME =    776.72
+ THIS COPY OF ASPEN PLUS LICENSED TO                                 
+ 
+ 
+
+
+Calculations begin                                                              time    776.74
+
+
+      UOS BLOCK B8       MODEL: RYIELD                                            TIME =    776.74
+
+  *   WARNING WHILE EXECUTING UNIT OPERATIONS BLOCK: "B8" (MODEL: "RYIELD")     
+                                                               (URE01.2)        
+      SPECIFIED YIELDS HAVE BEEN NORMALIZED BY A FACTOR OF (2946.17)            
+      TO MAINTAIN AN OVERALL MATERIAL BALANCE.                                  
+      KODE = 2  NTRIAL =   1  T =  1373.15      P =  101300.      V =  1.00000      Q = 8.633040E+06
+<reset scope>
+
+ Report Writer entered                                                            Time =    862.51
+
+ Report file generated                                                            Time =    862.54
+
+ Report Writer entered                                                            Time =   1207.58
+
+ Results generated                                                                Time =   1208.04
+
+RUN SAVED
+
+
+
+ *** SUMMARY OF ERRORS ***
+
+                  PHYSICAL
+                  PROPERTY  SYSTEM  SIMULATION
+ TERMINAL ERRORS      0        0         0
+   SEVERE ERRORS      0        0         0
+          ERRORS      0        0         0
+        WARNINGS      0        0        15
+
+
+ *** SUMMARY OF ERRORS ***
+
+                  PHYSICAL
+                  PROPERTY  SYSTEM  SIMULATION
+ TERMINAL ERRORS      0        0         0
+   SEVERE ERRORS      0        0         0
+          ERRORS      0        0         0
+        WARNINGS      0        0        15
+
+ Report Writer entered                                                            Time =   1225.93
+
+ Results generated                                                                Time =   1226.24
+
+ Report Writer entered                                                            Time =   1226.72
+
+ Results generated                                                                Time =   1227.05
+
+RUN SAVED
+
+
+
+ *** SUMMARY OF ERRORS ***
+
+                  PHYSICAL
+                  PROPERTY  SYSTEM  SIMULATION
+ TERMINAL ERRORS      0        0         0
+   SEVERE ERRORS      0        0         0
+          ERRORS      0        0         0
+        WARNINGS      0        0        15
